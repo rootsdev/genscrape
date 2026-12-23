@@ -153,7 +153,7 @@ from the same record on the same website.
 
 ## Supported Sites
 
-* [Ancestry.com](http://ancestry.com), [Ancestry.ca](http://ancestry.ca), [Ancestry.co.uk](http://ancestry.co.uk), [Ancestry.com.au](http://ancestry.com.au), both historical records and tree profiles.
+* [Ancestry.com](http://ancestry.com), [Ancestry.ca](http://ancestry.ca), [Ancestry.co.uk](http://ancestry.co.uk), [Ancestry.com.au](http://ancestry.com.au), [Ancestry.de](http://ancestry.de), [Ancestry.it](http://ancestry.it), [Ancestry.fr](http://ancestry.fr), [Ancestry.se](http://ancestry.se), [Ancestry.mx](http://ancestry.mx), both historical records and tree profiles.
 * [BillionGraves](http://billiongraves.com/)
 * [Find A Grave](http://www.findagrave.com/)
 * [findmypast.com](http://www.findmypast.com), [findmypast.co.uk](http://www.findmypast.co.uk), [findmypast.com.au](http://www.findmypast.com.au), [findmypast.ie](http://www.findmypast.ie), both historical records and tree profiles.

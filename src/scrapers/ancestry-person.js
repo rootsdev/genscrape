@@ -1,11 +1,13 @@
 var debug = require('debug')('genscrape:scrapers:ancestry-person'),
     utils = require('../lib/utils'),
+    ancestry = require('../lib/ancestry'),
     GedcomX = require('gedcomx-js');
 
 var urls = [
-  utils.urlPatternToRegex('https://www.ancestry.(ca|co.uk|com|com.au)/family-tree/person/tree/*/person/*'),
-  utils.urlPatternToRegex('https://www.ancestryinstitution.(ca|co.uk|com|com.au)/family-tree/person/tree/*/person/*'),
-  utils.urlPatternToRegex('https://www.ancestrylibrary.(ca|com|com.au)/family-tree/person/tree/*/person/*')
+  ancestry.urlPattern('https://www.ancestry.{tld}/family-tree/person/tree/*/person/*'),
+  ancestry.urlPattern('https://www.ancestryinstitution.{tld}/family-tree/person/tree/*/person/*'),
+  ancestry.urlPattern('https://www.ancestrylibrary.{tld}/family-tree/person/tree/*/person/*'),
+  ancestry.urlPattern('https://trees.ancestry.{tld}/family-tree/person/tree/*/person/*')
 ];
 
 var eventConfig = [
@@ -51,8 +53,10 @@ function run(emitter) {
   debug('run');
   
   // We start on a url such as https://www.ancestry.com/family-tree/person/tree/109528628/person/180077026601/facts.
-  // We want to strip anything after the second number and replace it with /content/factsbody
-  var factsUrl = window.location.pathname.split('/').slice(0,7).join('/') + '/content/factsbody';
+  // We want to strip anything after the second number and replace it with /content/factsbody.
+  // Resolve against the current origin so country sites such as ancestry.co.uk
+  // request facts from the same host instead of ancestry.com.
+  var factsUrl = ancestry.originUrl(window.location.pathname.split('/').slice(0,7).join('/') + '/content/factsbody');
   
   debug('url: ' + factsUrl);
   
@@ -244,7 +248,7 @@ function process(emitter, $dom){
       value: 'Ancestry'
     })
     .setHomepage({
-      resource: 'http://www.ancestry' + utils.getDomain()
+      resource: ancestry.homepage()
     });
   gedx.addAgent(agent);
   
@@ -259,7 +263,7 @@ function process(emitter, $dom){
       value: fullNameText + ' - Ancestry Public Member Trees'
     })
     .addCitation({
-      value: '"Public Member Trees", database, Ancestry.com (' + window.document.location.href
+      value: '"Public Member Trees", database, ' + ancestry.siteName() + ' (' + window.document.location.href
         + ' : accessed ' + utils.getDateString() + '), profile for ' + fullNameText + '.'
     })
     .setRepository({
@@ -719,7 +723,7 @@ function absolutizeAncestryUrl(url){
     return url;
   }
   if(url.charAt(0) === '/'){
-    return window.location.protocol + '//' + window.location.host + url;
+    return ancestry.originUrl(url);
   }
   return url;
 }
