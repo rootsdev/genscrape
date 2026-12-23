@@ -1,0 +1,94 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "J_AUSTRIA_0000622",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://jewishgen/J_AUSTRIA_0000622"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Berta",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Goldstein",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ],
+              "fullText": "Berta Goldstein"
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "1880"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "10 Apr 1914"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Burial",
+          "place": {
+            "original": "Friedhof Floridsdorf, Vienna, Austria"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "\"JewishGen Online Worldwide Burial Registry\", database, JewishGen (http://jewishgen.org/search/jowbr-record.php?rec=J_AUSTRIA_0000622 : accessed 17 April 2013), entry for Berta Goldstein, Friedhof Floridsdorf, Vienna, Austria."
+        }
+      ],
+      "about": "http://jewishgen.org/search/jowbr-record.php?rec=J_AUSTRIA_0000622",
+      "titles": [
+        {
+          "value": "Berta Goldstein - JewishGen Online Worldwide Burial Registry"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "JewishGen"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.jewishgen.org/"
+      }
+    }
+  ]
+}

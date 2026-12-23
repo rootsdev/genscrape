@@ -44,7 +44,7 @@ describe('main', function(){
   it('lists supported sites for programmatic access', function(){
     var sites = genscrape.getSupportedSites();
     expect(sites).to.be.an('array');
-    expect(sites.length).to.equal(39);
+    expect(sites.length).to.equal(40);
     expect(genscrape.sites).to.deep.equal(sites);
 
     var ids = sites.map(function(site){ return site.id; });
@@ -58,6 +58,7 @@ describe('main', function(){
     expect(ids).to.include('allegroningers');
     expect(ids).to.include('austcemindex');
     expect(ids).to.include('familytreenow');
+    expect(ids).to.include('jewishgen');
     expect(sites.filter(function(site){ return site.id === 'myheritage-person'; })[0].patterns.length).to.equal(2);
 
     sites.forEach(function(site){
