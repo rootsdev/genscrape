@@ -1,0 +1,71 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "12990",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://wmgs/ChurchRecords/12990"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Ada",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Burgess",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ],
+              "fullText": "Ada Burgess"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "Western Michigan Genealogical Society, \"Ada Burgess\" (http://data.wmgs.org/ChurchRecords/FMPro?-db=ChurchRecords&Surname=Burgess&-lop=and&-recid=12990&-format=record_detail.htm&-lay=web&-find : accessed 17 April 2013)."
+        }
+      ],
+      "about": "http://data.wmgs.org/ChurchRecords/FMPro?-db=ChurchRecords&Surname=Burgess&-lop=and&-recid=12990&-format=record_detail.htm&-lay=web&-find",
+      "titles": [
+        {
+          "value": "Ada Burgess - Western Michigan Genealogical Society"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Western Michigan Genealogical Society"
+        }
+      ],
+      "homepage": {
+        "resource": "http://data.wmgs.org"
+      }
+    }
+  ]
+}

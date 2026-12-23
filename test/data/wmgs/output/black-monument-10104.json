@@ -1,0 +1,94 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "22910",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://wmgs/BlackMonumentCompany/22910"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Samuel",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Burgess",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ],
+              "fullText": "Samuel Burgess"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "1879"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "1919"
+          },
+          "place": {
+            "original": "Fairplains Cemetery, City"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Burial",
+          "place": {
+            "original": "Fairplains Cemetery, City"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "Western Michigan Genealogical Society, \"Samuel Burgess\" (http://data.wmgs.org/BlackMonumentCompany/FMPro?-db=BlackMonumentCompany&-op=eq&Serial=10104&-lop=and&-recid=22910&-format=record_detail.htm&-lay=Listing&-find : accessed 17 April 2013)."
+        }
+      ],
+      "about": "http://data.wmgs.org/BlackMonumentCompany/FMPro?-db=BlackMonumentCompany&-op=eq&Serial=10104&-lop=and&-recid=22910&-format=record_detail.htm&-lay=Listing&-find",
+      "titles": [
+        {
+          "value": "Samuel Burgess - Western Michigan Genealogical Society"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Western Michigan Genealogical Society"
+        }
+      ],
+      "homepage": {
+        "resource": "http://data.wmgs.org"
+      }
+    }
+  ]
+}

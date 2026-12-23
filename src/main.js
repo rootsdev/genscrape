@@ -134,3 +134,4 @@ require('./scrapers/archieven')(register);
 require('./scrapers/freereg')(register);
 require('./scrapers/freecen')(register);
 require('./scrapers/irishgenealogy')(register);
+require('./scrapers/wmgs')(register);

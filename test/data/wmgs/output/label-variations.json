@@ -1,0 +1,105 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "42",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://wmgs/Newspapers/42"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Mary Ann",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Smith",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ],
+              "fullText": "Mary Ann Smith"
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "12 March 1880"
+          },
+          "place": {
+            "original": "Grand Rapids, Michigan"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "4 April 1920"
+          },
+          "place": {
+            "original": "Kent County, Michigan"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Burial",
+          "place": {
+            "original": "Oak Hill Cemetery"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "text": "survived by two children"
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "Western Michigan Genealogical Society, \"Mary Ann Smith\" (http://data.wmgs.org/Newspapers/FMPro?-db=Newspapers&-recid=42&-format=record_detail.htm&-lay=web&-find : accessed 17 April 2013)."
+        }
+      ],
+      "about": "http://data.wmgs.org/Newspapers/FMPro?-db=Newspapers&-recid=42&-format=record_detail.htm&-lay=web&-find",
+      "titles": [
+        {
+          "value": "Mary Ann Smith - Western Michigan Genealogical Society"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Western Michigan Genealogical Society"
+        }
+      ],
+      "homepage": {
+        "resource": "http://data.wmgs.org"
+      }
+    }
+  ]
+}
