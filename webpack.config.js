@@ -1,16 +1,36 @@
 var bannerjs = require('bannerjs'),
-    webpack = require('webpack');
+    path = require('path'),
+    webpack = require('webpack'),
+    MinimizerPlugin = require('minimizer-webpack-plugin');
+
+function isProduction(env) {
+  if (!env) {
+    return false;
+  }
+  // webpack 5 passes `{ production: true }` for `--env production`.
+  // Older CLIs used `--env.production`, which arrived as a bare string/boolean.
+  return env.production === true || env.production === 'true' || env === 'production';
+}
 
 module.exports = function(env) {
-  
+  var production = isProduction(env);
+
   var config = {
+    mode: production ? 'production' : 'development',
+    // Emit ES5 runtime so the UMD bundle stays compatible with older consumers.
+    target: ['web', 'es5'],
     context: __dirname,
     entry: './src/main.js',
+    devtool: false,
+    performance: {
+      hints: false
+    },
     output: {
-      filename: 'genscrape.js',
-      path: __dirname + '/dist',
+      filename: production ? 'genscrape.min.js' : 'genscrape.js',
+      path: path.resolve(__dirname, 'dist'),
       library: 'genscrape',
-      libraryTarget: 'umd'
+      libraryTarget: 'umd',
+      globalObject: 'this'
     },
     module: {
       rules: [
@@ -18,8 +38,16 @@ module.exports = function(env) {
           test: /\.js$/,
           exclude: /node_modules/,
           loader: 'babel-loader',
-          query: {
-            presets: ['es2015']
+          options: {
+            presets: [
+              ['@babel/preset-env', {
+                // Match the previous babel-preset-es2015 output: transpile to ES5
+                // so the UMD bundle stays compatible with existing consumers.
+                targets: { ie: '11' },
+                bugfixes: true,
+                modules: false
+              }]
+            ]
           }
         }
       ]
@@ -31,12 +59,26 @@ module.exports = function(env) {
       })
     ]
   };
-  
-  // Minify for production build
-  if(env && env.production){
-    config.plugins.push(new webpack.optimize.UglifyJsPlugin());
-    config.output.filename = 'genscrape.min.js';
+
+  if (production) {
+    config.optimization = {
+      minimize: true,
+      minimizer: [
+        new MinimizerPlugin({
+          extractComments: false,
+          minimizerOptions: {
+            format: {
+              comments: /^!/
+            }
+          }
+        })
+      ]
+    };
+  } else {
+    config.optimization = {
+      minimize: false
+    };
   }
-  
+
   return config;
 };
