@@ -180,6 +180,12 @@ from the same record on the same website.
 * [Rodovid](https://rodovid.org) person pages
 * [thePeerage.com](https://www.thepeerage.com) person entries
 * [Western Michigan Genealogical Society](http://data.wmgs.org) FileMaker record detail pages
+* [Newspapers.com](https://www.newspapers.com) newspaper image, article, and clipping pages
+* [WieWasWie](https://www.wiewaswie.nl) person and record pages
+* [AlleFriezen](https://allefriezen.nl) civil registration deeds
+* [AlleGroningers](https://www.allegroningers.nl) civil registration deeds
+* [Australian Cemeteries Index](https://austcemindex.com) inscription pages
+* [FamilyTreeNow](https://www.familytreenow.com) census and vital record details
 
 Other sites are handled by the generic extractor described above.
 

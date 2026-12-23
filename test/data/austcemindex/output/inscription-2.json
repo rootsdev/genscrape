@@ -1,0 +1,137 @@
+{
+  "description": "#2",
+  "persons": [
+    {
+      "id": "2",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://austcemindex/2"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Florence Lillian Ida",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Wright",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ],
+              "fullText": "Florence Lillian Ida Wright"
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "1874?"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "24 Aug 1895"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Burial",
+          "place": {
+            "original": "Kangaroo Valley General, portion Ang, row 1, plot 27"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#2"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Robert S",
+              "parts": [
+                {
+                  "value": "Robert",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "S",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "description": "#2"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "http://gedcomx.org/Couple",
+      "person1": {
+        "resource": "#2"
+      },
+      "person2": {
+        "resource": "#1"
+      },
+      "sources": [
+        {
+          "description": "#2"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "2",
+      "citations": [
+        {
+          "value": "Australian Cemeteries Index - Inscription 2 - Florence Lillian Ida Wright, age 21, photographed by Kelvin 509, transcribed by Kelvin 509, Australian Cemeteries Index (https://austcemindex.com/inscription?id=2 : accessed 17 April 2013)."
+        }
+      ],
+      "about": "https://austcemindex.com/inscription?id=2",
+      "titles": [
+        {
+          "value": "Australian Cemeteries Index - Inscription 2 - Florence Lillian Ida Wright"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Australian Cemeteries Index"
+        }
+      ],
+      "homepage": {
+        "resource": "https://austcemindex.com"
+      }
+    }
+  ]
+}

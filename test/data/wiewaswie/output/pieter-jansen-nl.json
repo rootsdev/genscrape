@@ -1,0 +1,94 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "ark:37283/bbbhk7gx",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://wiewaswie/ark:37283/bbbhk7gx"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Pieter Jansen",
+              "parts": [
+                {
+                  "value": "Pieter",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Jansen",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "12 sep 1847"
+          },
+          "place": {
+            "original": "Oosterhout"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "16 dec 1918"
+          },
+          "place": {
+            "original": "Oosterhout"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "Pieter Jansen (1847 – 1918) | WieWasWie, WieWasWie (https://www.wiewaswie.nl/nl/person/ark:37283/bbbhk7gx : accessed 17 April 2013)"
+        }
+      ],
+      "about": "https://www.wiewaswie.nl/nl/person/ark:37283/bbbhk7gx",
+      "titles": [
+        {
+          "value": "Pieter Jansen (1847 – 1918) | WieWasWie"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "nl",
+          "value": "WieWasWie"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.wiewaswie.nl"
+      }
+    }
+  ]
+}

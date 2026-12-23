@@ -1,0 +1,41 @@
+{
+  "description": "#1",
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "The Milwaukee Journal, Oct 10, 1916, page 14, Newspapers.com (https://www.newspapers.com/image/1299486017/?article=dcfafc32-f281-41e3-90bd-e458dc0dab7d : accessed 17 April 2013)."
+        }
+      ],
+      "about": "https://www.newspapers.com/image/1299486017/?article=dcfafc32-f281-41e3-90bd-e458dc0dab7d",
+      "titles": [
+        {
+          "value": "Oct 10, 1916, page 14 - The Milwaukee Journal at Newspapers.com"
+        }
+      ],
+      "identifiers": {
+        "genscrape": [
+          "genscrape://newspapers/image:1299486017:article:dcfafc32-f281-41e3-90bd-e458dc0dab7d"
+        ]
+      },
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Newspapers.com"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.newspapers.com"
+      }
+    }
+  ]
+}

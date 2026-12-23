@@ -1,0 +1,94 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "1",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://austcemindex/1"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Monsignor",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Vaughan",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ],
+              "fullText": "Monsignor Vaughan"
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "1855?"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "26 Jan 1940"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Burial",
+          "place": {
+            "original": "Vaughan Grave (-34.462860, 149.469207)"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "Australian Cemeteries Index - Inscription 1 - Monsignor Vaughan, age 85, RT Revd PPVG 57th year of his Priesthood, photographed by Garry Ellis, transcribed by Garry Ellis, Australian Cemeteries Index (https://austcemindex.com/inscription?id=1 : accessed 17 April 2013)."
+        }
+      ],
+      "about": "https://austcemindex.com/inscription?id=1",
+      "titles": [
+        {
+          "value": "Australian Cemeteries Index - Inscription 1 - Monsignor Vaughan"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Australian Cemeteries Index"
+        }
+      ],
+      "homepage": {
+        "resource": "https://austcemindex.com"
+      }
+    }
+  ]
+}

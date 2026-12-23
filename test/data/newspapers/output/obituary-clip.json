@@ -1,0 +1,71 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "clip:12345678",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://newspapers/clip:12345678"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "John Smith",
+              "parts": [
+                {
+                  "value": "John",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Smith",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "\"Obituary for John Smith - The Milwaukee Journal\", The Milwaukee Journal, Milwaukee, Wisconsin, 10 October 1916, page 14, Newspapers.com (https://www.newspapers.com/clip/12345678/obituary-for-john-smith/ : accessed 17 April 2013)."
+        }
+      ],
+      "about": "https://www.newspapers.com/clip/12345678/obituary-for-john-smith/",
+      "titles": [
+        {
+          "value": "Obituary for John Smith - The Milwaukee Journal"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Newspapers.com"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.newspapers.com"
+      }
+    }
+  ]
+}

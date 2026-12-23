@@ -1,0 +1,175 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Klaas Jansen Jansen",
+              "parts": [
+                {
+                  "value": "Klaas Jansen",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Jansen",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "07-09-1836"
+          },
+          "place": {
+            "original": "Uithuizermeeden"
+          }
+        }
+      ],
+      "id": "22b17cdc-e72d-41bd-e8e3-644763f3ada6:principal-birth",
+      "principal": true,
+      "identifiers": {
+        "genscrape": [
+          "genscrape://allegroningers/22b17cdc-e72d-41bd-e8e3-644763f3ada6"
+        ]
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Johannes Claassen Jansen",
+              "parts": [
+                {
+                  "value": "Johannes Claassen",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Jansen",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "id": "22b17cdc-e72d-41bd-e8e3-644763f3ada6:father",
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Rijntje Willems Hoeksema",
+              "parts": [
+                {
+                  "value": "Rijntje Willems",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Hoeksema",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "id": "22b17cdc-e72d-41bd-e8e3-644763f3ada6:mother",
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#22b17cdc-e72d-41bd-e8e3-644763f3ada6:father"
+      },
+      "person2": {
+        "resource": "#22b17cdc-e72d-41bd-e8e3-644763f3ada6:principal-birth"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#22b17cdc-e72d-41bd-e8e3-644763f3ada6:mother"
+      },
+      "person2": {
+        "resource": "#22b17cdc-e72d-41bd-e8e3-644763f3ada6:principal-birth"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "Geboorteregister 1836, geboorteakte, 09-09-1836, Uithuizermeeden, Geboorteregister 1836 , aktenummer 50 Gemeente: Uithuizermeeden Periode: 1836, AlleGroningers (https://www.allegroningers.nl/zoeken-op-naam/deeds/22b17cdc-e72d-41bd-e8e3-644763f3ada6?person=3bfc808d-5352-3ff5-9e67-01ec7efa2ca2 : accessed 17 April 2013)."
+        }
+      ],
+      "about": "https://www.allegroningers.nl/zoeken-op-naam/deeds/22b17cdc-e72d-41bd-e8e3-644763f3ada6?person=3bfc808d-5352-3ff5-9e67-01ec7efa2ca2",
+      "titles": [
+        {
+          "value": "Geboorteregister 1836"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "nl",
+          "value": "AlleGroningers"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.allegroningers.nl"
+      }
+    }
+  ]
+}

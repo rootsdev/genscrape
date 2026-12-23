@@ -35,7 +35,13 @@ var SITE_NAMES = {
   'thepeerage': 'thePeerage.com',
   'werelate': 'WeRelate',
   'wikitree': 'WikiTree',
-  'wmgs': 'Western Michigan Genealogical Society'
+  'wmgs': 'Western Michigan Genealogical Society',
+  'newspapers': 'Newspapers.com',
+  'wiewaswie': 'WieWasWie',
+  'allefriezen': 'AlleFriezen',
+  'allegroningers': 'AlleGroningers',
+  'austcemindex': 'Australian Cemeteries Index',
+  'familytreenow': 'FamilyTreeNow'
 };
 
 function scraperIdFromKey(key){
