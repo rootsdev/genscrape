@@ -1,5 +1,5 @@
 var debug = require('debug')('genscrape:scrapers:legacy'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');
 
 // Obituary pages: /us/obituaries/<paper>/name/<slug>-obituary?id=<id>

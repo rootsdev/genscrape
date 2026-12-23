@@ -1,5 +1,6 @@
 var debug = require('debug')('genscrape:scrapers:findagrave'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
+    findagraveName = require('../lib/findagrave-name'),
     GedcomX = require('gedcomx-js');
 
 var urls = [
@@ -32,7 +33,9 @@ function run(emitter){
   
   gedx.addPerson(primaryPerson);
   
-  primaryPerson.addName(getName());
+  getNames().forEach(function(name){
+    primaryPerson.addName(name);
+  });
   primaryPerson.addFact(getFact('http://gedcomx.org/Birth', 1, 2));
   primaryPerson.addFact(getFact('http://gedcomx.org/Death', 2, 2));
   primaryPerson.addFact(burialFact());
@@ -116,43 +119,25 @@ function run(emitter){
 }
 
 /**
- * Create GedcomX.Name from the name string.
- * 
- * @returns {GedcomX.Name}
+ * Create GedcomX.Name values from the memorial heading.
+ *
+ * Maiden names are italicized in the heading when they differ from the
+ * married surname. They are stored as a BirthName rather than treated as a
+ * middle name.
+ *
+ * @returns {GedcomX.Name[]}
  */
-function getName(){
+function getNames(){
   var result = xpath([
     '/html/body/table/tbody/tr/td[3]/table/tbody/tr[1]/td/font',
     '/html/body/table/tbody/tr/td[2]/table/tbody/tr[1]/td/font'
   ]);
   if(result){
-    var nameText =  result.textContent.replace('[Edit]');
-    var suffix, parts = nameText.split(',');
-    if(parts.length > 1){
-      suffix = parts[1];
-      nameText = parts[0];
-    }
-    parts = utils.splitName(nameText);
-    var nameForm = {
-      parts: [
-        {
-          type: 'http://gedcomx.org/Given',
-          value: parts[0]
-        },
-        {
-          type: 'http://gedcomx.org/Surname',
-          value: parts[1]
-        }
-      ]
-    };
-    if(suffix){
-      nameForm.parts.push({
-        type: 'http://gedcomx.org/Suffix',
-        value: suffix
-      });
-    }
-    return GedcomX.Name().addNameForm(nameForm);
+    var heading = findagraveName.readHeading(result);
+    heading.nameText = heading.nameText.replace('[Edit]', '').trim();
+    return findagraveName.namesFromHeading(heading.nameText, heading.maiden);
   }
+  return [];
 }
 
 /**

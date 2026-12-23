@@ -1,5 +1,5 @@
 var debug = require('debug')('genscrape:scrapers:wmgs'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');
 
 // All data.wmgs.org pages. Record detail pages emit data; search forms, index

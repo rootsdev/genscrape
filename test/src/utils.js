@@ -1,4 +1,4 @@
-var utils = require('../../src/utils'),
+var utils = require('../../src/lib/utils'),
     expect = require('chai').expect;
 
 describe('utils', function(){

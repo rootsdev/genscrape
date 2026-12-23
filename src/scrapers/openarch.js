@@ -1,7 +1,7 @@
 var debug = require('debug')('genscrape:scrapers:openarch'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js'),
-    schema = require('../schema');
+    schema = require('../lib/schema');
 
 var urls = [
   // Legacy Open Archives URLs still used by the saved fixtures.

@@ -51,5 +51,15 @@ describe('findagrave - new', function(){
     'alfred-zandell',
     'https://www.findagrave.com/memorial/53317193'
   ));
+
+  it('italic maiden name without a middle name', setupTest(
+    'vera-nichols-davis',
+    'https://new.findagrave.com/memorial/40275619'
+  ));
+
+  it('italic maiden name with a middle name', setupTest(
+    'dora-nichols-denison',
+    'https://new.findagrave.com/memorial/36896352'
+  ));
   
 });

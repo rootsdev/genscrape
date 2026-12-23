@@ -37,6 +37,19 @@ genscrape().on('data', function(data){
 That's it. Genscrape automatically detects what page you're on, looks up the
 correct scraper, then does its magic.
 
+### Supported sites API
+
+`genscrape.getSupportedSites()` (also available as `genscrape.sites`) returns
+the registered scrapers:
+
+```js
+genscrape.getSupportedSites();
+// [{ id: 'wikitree', name: 'WikiTree', patterns: ['/https:\\/\\/www\\.wikitree\\.com\\/wiki\\/.*\\-.*/'] }, ...]
+```
+
+`genscrape.register(urls, scraper)` is unchanged. An optional third argument
+may be a site id string or a `{ id, name }` metadata object.
+
 ### Events
 
 #### data
@@ -89,16 +102,21 @@ errors yet.
 ## Data Model
 
 Data is returned in the [GEDCOM X JSON](https://github.com/FamilySearch/gedcomx/blob/master/specifications/json-format-specification.md)
-format.
+format. See [docs/gedcomx-model.md](docs/gedcomx-model.md) for the full list of
+persons, relationships, facts, and RS / Records fields that genscrape uses.
 
 When possible, we mark one person as `principal`. This isn't possible when
 viewing marriage records on sites that don't make a distinction between persons
-in a record. The only currently supported site where this occurs is Open Archives.
+in a record. Open Archives marriage records are the current example.
 
 Every GEDCOM X document has a [SourceDescription](https://github.com/FamilySearch/gedcomx/blob/master/specifications/conceptual-model-specification.md#source-description),
-pointed to by the `about` property of the document, that provides a citation for
+pointed to by the document `description` property, that provides a citation for
 all data in the document. That SourceDescription points to an [Agent](https://github.com/FamilySearch/gedcomx/blob/master/specifications/conceptual-model-specification.md#agent),
 via the `repository` property, which describes the website the data came from.
+
+Persons and `ParentChild` / `Couple` relationships are included whenever the
+page provides them. FamilySearch scrapers also pass through RS and Records
+fields from the source JSON.
 
 ```json
 {
@@ -164,3 +182,9 @@ from the same record on the same website.
 * [Western Michigan Genealogical Society](http://data.wmgs.org) FileMaker record detail pages
 
 Other sites are handled by the generic extractor described above.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to write a scraper, save cached
+fixtures under `test/data/<site>/pages/` and `output/`, run `npm test` and
+`npm run build`, and update this README.

@@ -1,0 +1,113 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "40275619",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://findagrave/memorial:40275619"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Vera",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Davis",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Vera",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Nichols",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ],
+          "type": "http://gedcomx.org/BirthName"
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "9 Mar 1914"
+          },
+          "place": {
+            "original": "Amsterdam, Montgomery County, New York, USA"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "3 Apr 2006"
+          },
+          "place": {
+            "original": "Amsterdam, Montgomery County, New York, USA"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Burial",
+          "place": {
+            "original": "Saint Stanislaus Cemetery, Amsterdam, Montgomery County, New York, USA"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "Find A Grave, database and images (https://new.findagrave.com : accessed ), memorial page for Raymond J. Zierak (9 Mar 1914–3 Apr 2006), Find A Grave Memorial no. 65630115, citing Saint Stanislaus Cemetery, Amsterdam, Montgomery County, New York, USA ; Maintained by BJPC (contributor 46854426) ."
+        }
+      ],
+      "about": "https://new.findagrave.com/memorial/40275619",
+      "titles": [
+        {
+          "value": "Vera <i>Nichols</i> Davis (1914-2006) - Find A Grave Memorial"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Find A Grave"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.findagrave.com"
+      }
+    }
+  ]
+}

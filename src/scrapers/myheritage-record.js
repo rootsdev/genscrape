@@ -1,8 +1,8 @@
 var debug = require('debug')('genscrape:scrapers:myheritage-record'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js'),
-    HorizontalTable = require('../HorizontalTable'),
-    VerticalTable = require('../VerticalTable');
+    HorizontalTable = require('../lib/HorizontalTable'),
+    VerticalTable = require('../lib/VerticalTable');
 
 var urls = [
   utils.urlPatternToRegex('https://www.myheritage.com/research/record-*')

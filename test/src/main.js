@@ -40,5 +40,54 @@ describe('main', function(){
       });
     });
   });
+
+  it('lists supported sites for programmatic access', function(){
+    var sites = genscrape.getSupportedSites();
+    expect(sites).to.be.an('array');
+    expect(sites.length).to.equal(33);
+    expect(genscrape.sites).to.deep.equal(sites);
+
+    var ids = sites.map(function(site){ return site.id; });
+    expect(ids).to.include('findagrave');
+    expect(ids).to.include('findagrave-new');
+    expect(ids).to.include('wikitree');
+    expect(ids).to.include('myheritage-person');
+    expect(sites.filter(function(site){ return site.id === 'myheritage-person'; })[0].patterns.length).to.equal(2);
+
+    sites.forEach(function(site){
+      expect(site.id).to.be.a('string').and.not.empty;
+      expect(site.name).to.be.a('string').and.not.empty;
+      expect(site.patterns).to.be.an('array').and.not.empty;
+    });
+  });
+
+  it('keeps register(urls, scraper) backwards compatible', function(){
+    var urls = [/https:\/\/example\.test\/person\/\d+/];
+    var scraper = function(){};
+    var before = genscrape._scrapers.length;
+
+    genscrape.register(urls, scraper);
+    var added = genscrape._scrapers[genscrape._scrapers.length - 1];
+    expect(genscrape._scrapers.length).to.equal(before + 1);
+    expect(added.urls).to.equal(urls);
+    expect(added.scraper).to.equal(scraper);
+
+    genscrape._scrapers.pop();
+  });
+
+  it('accepts an optional site id or metadata object in register', function(){
+    var urls = [/https:\/\/example\.test\/meta\/\d+/];
+    var scraper = function(){};
+
+    genscrape.register(urls, scraper, 'example-site');
+    expect(genscrape._scrapers[genscrape._scrapers.length - 1].id).to.equal('example-site');
+    genscrape._scrapers.pop();
+
+    genscrape.register(urls, scraper, { id: 'example-meta', name: 'Example Site' });
+    var added = genscrape._scrapers[genscrape._scrapers.length - 1];
+    expect(added.id).to.equal('example-meta');
+    expect(added.name).to.equal('Example Site');
+    genscrape._scrapers.pop();
+  });
   
 });

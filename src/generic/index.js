@@ -10,14 +10,14 @@
 
 var debug = require('debug')('genscrape:generic'),
     GedcomX = require('gedcomx-js'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     structured = require('./structured'),
     labelvalue = require('./labelvalue'),
     embeddedJson = require('./embedded-json'),
     narrative = require('./narrative'),
     dates = require('./dates');
 
-require('../gedx-extensions');
+require('../lib/gedx-extensions');
 
 function merge(base, extra){
   if(!base) return extra;
