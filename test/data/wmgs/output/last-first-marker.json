@@ -1,0 +1,94 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "77",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://wmgs/Veterans/77"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "John",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Doe",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ],
+              "fullText": "John Doe"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "1890"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "1945"
+          },
+          "place": {
+            "original": "Fulton Street Cemetery, Grand Rapids"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Burial",
+          "place": {
+            "original": "Fulton Street Cemetery, Grand Rapids"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "Western Michigan Genealogical Society, \"John Doe\" (http://data.wmgs.org/Veterans/FMPro?-db=Veterans&-recid=77&-format=record_detail.htm&-lay=web&-find : accessed 17 April 2013)."
+        }
+      ],
+      "about": "http://data.wmgs.org/Veterans/FMPro?-db=Veterans&-recid=77&-format=record_detail.htm&-lay=web&-find",
+      "titles": [
+        {
+          "value": "John Doe - Western Michigan Genealogical Society"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Western Michigan Genealogical Society"
+        }
+      ],
+      "homepage": {
+        "resource": "http://data.wmgs.org"
+      }
+    }
+  ]
+}

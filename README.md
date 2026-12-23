@@ -161,5 +161,6 @@ from the same record on the same website.
 * [Legacy.com](https://www.legacy.com) obituaries
 * [Rodovid](https://rodovid.org) person pages
 * [thePeerage.com](https://www.thepeerage.com) person entries
+* [Western Michigan Genealogical Society](http://data.wmgs.org) FileMaker record detail pages
 
 Other sites are handled by the generic extractor described above.
