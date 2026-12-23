@@ -1,6 +1,7 @@
 var debug = require('debug')('genscrape:main'),
     EventEmitter2 = require('eventemitter2').EventEmitter2,
-    generic = require('./generic');
+    generic = require('./generic'),
+    loadScrapers = require('./lib/load-scrapers');
 
 /**
  * Main genscrape function.
@@ -78,60 +79,106 @@ var genscrape = function(options){
 var scrapers = genscrape._scrapers = [];
 
 /**
+ * Normalize the optional third `register` argument.
+ *
+ * Accepts a site id string or a metadata object `{ id, name, ... }`.
+ *
+ * @param {String|Object=} metadata
+ * @returns {Object}
+ */
+function normalizeMetadata(metadata){
+  if(!metadata){
+    return {};
+  }
+  if(typeof metadata === 'string'){
+    return { id: metadata };
+  }
+  if(typeof metadata === 'object'){
+    return metadata;
+  }
+  return {};
+}
+
+/**
  * Register a scraper.
  *
- * @param {Object} config
- * @param {Regex[]} config.urls Regex for matching URLs
- * @param {Function} config.scraper Initiates scraper and returns and EventEmitter object
+ * Existing callers keep using `register(urls, scraper)`. An optional third
+ * argument supplies a site id or metadata object so the supported-site list
+ * can be inspected programmatically.
+ *
+ * @param {Regex[]} urls Regex for matching URLs
+ * @param {Function} scraper Initiates scraper and returns and EventEmitter object
+ * @param {String|Object=} metadata Optional site id or `{ id, name }`
  */
-var register = genscrape.register = function(urls, scraper){
+var register = genscrape.register = function(urls, scraper, metadata){
   // TODO: prevent duplicate registration
   debug('register');
   if(Array.isArray(urls) && typeof scraper === 'function'){
+    metadata = normalizeMetadata(metadata);
     scrapers.push({
       urls: urls,
-      scraper: scraper
+      scraper: scraper,
+      id: metadata.id,
+      name: metadata.name,
+      metadata: metadata
     });
   }
 };
 
+/**
+ * Return metadata for every registered scraper / supported site.
+ *
+ * Each entry includes `id`, `name`, and the URL `patterns` (regex source
+ * strings) used to match pages. The array is a snapshot; mutating it does
+ * not change the registered scrapers.
+ *
+ * @returns {Object[]}
+ */
+genscrape.getSupportedSites = function(){
+  var sites = [],
+      indexById = {};
+
+  scrapers.forEach(function(scraper){
+    var patterns = scraper.urls.map(function(regex){
+          return regex.toString();
+        }),
+        site;
+
+    // A scraper module may call register() more than once (MyHeritage person
+    // pages do this). Merge those registrations under one site id.
+    if(scraper.id && indexById[scraper.id] !== undefined){
+      site = sites[indexById[scraper.id]];
+      patterns.forEach(function(pattern){
+        if(site.patterns.indexOf(pattern) === -1){
+          site.patterns.push(pattern);
+        }
+      });
+      return;
+    }
+
+    site = {
+      id: scraper.id,
+      name: scraper.name,
+      patterns: patterns
+    };
+    if(scraper.id){
+      indexById[scraper.id] = sites.length;
+    }
+    sites.push(site);
+  });
+
+  return sites;
+};
+
+Object.defineProperty(genscrape, 'sites', {
+  enumerable: true,
+  get: function(){
+    return genscrape.getSupportedSites();
+  }
+});
+
 module.exports = genscrape;
 
-require('./gedx-extensions');
+require('./lib/gedx-extensions');
 
-// Include scrapers. This is primarily done so that
-// browserify can find and include them.
-// TODO: find a method that allows us to dynamically include all scrapers
-require('./scrapers/ancestry-record')(register);
-require('./scrapers/ancestry-person')(register);
-require('./scrapers/billiongraves')(register);
-require('./scrapers/familysearch-record')(register);
-require('./scrapers/familysearch-ancestor')(register);
-require('./scrapers/findagrave')(register);
-require('./scrapers/findagrave-new')(register);
-require('./scrapers/findmypast-record')(register);
-require('./scrapers/findmypast-tree')(register);
-require('./scrapers/genealogieonline')(register);
-require('./scrapers/openarch')(register);
-require('./scrapers/werelate')(register);
-require('./scrapers/wikitree')(register);
-require('./scrapers/myheritage-record')(register);
-require('./scrapers/myheritage-person')(register);
-require('./scrapers/myheritage-tree')(register);
-require('./scrapers/fold3-memorial')(register);
-require('./scrapers/abmc')(register);
-require('./scrapers/cvwm')(register);
-require('./scrapers/awm')(register);
-require('./scrapers/familysearch-ancestors-public')(register);
-require('./scrapers/thepeerage')(register);
-require('./scrapers/gedbas')(register);
-require('./scrapers/rodovid')(register);
-require('./scrapers/geneanet')(register);
-require('./scrapers/geni')(register);
-require('./scrapers/digitalarkivet')(register);
-require('./scrapers/legacy')(register);
-require('./scrapers/archieven')(register);
-require('./scrapers/freereg')(register);
-require('./scrapers/freecen')(register);
-require('./scrapers/irishgenealogy')(register);
-require('./scrapers/wmgs')(register);
+loadScrapers(register);

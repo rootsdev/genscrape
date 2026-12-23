@@ -1,5 +1,5 @@
 var debug = require('debug')('genscrape:scrapers:thepeerage'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');
 
 // Person pages only (pNNNN.htm). Place pages (pdNNN.htm) and source pages are excluded.

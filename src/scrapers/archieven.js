@@ -1,5 +1,5 @@
 var debug = require('debug')('genscrape:scrapers:archieven'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');
 
 // Archieven.nl record detail pages. These are search URLs that point to a

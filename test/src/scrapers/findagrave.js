@@ -61,5 +61,15 @@ describe('findagrave', function(){
     'alonzo-culp',
     'https://www.findagrave.com/cgi-bin/fg.cgi?page=gr&GRid=38266005'
   ));
+
+  it('italic maiden name without a middle name', setupTest(
+    'vera-nichols-davis',
+    'https://www.findagrave.com/cgi-bin/fg.cgi?page=gr&GRid=40275619'
+  ));
+
+  it('italic maiden name with a middle name', setupTest(
+    'dora-nichols-denison',
+    'https://www.findagrave.com/cgi-bin/fg.cgi?page=gr&GRid=36896352'
+  ));
   
 });

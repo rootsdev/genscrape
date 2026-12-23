@@ -1,7 +1,7 @@
 var debug = require('debug')('genscrape:scrapers:genealogieonline'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js'),
-    schema = require('../schema');
+    schema = require('../lib/schema');
 
 var urls = [
   utils.urlPatternToRegex("https://www.genealogieonline.nl/*")

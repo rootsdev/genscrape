@@ -1,7 +1,7 @@
 var debug = require('debug')('genscrape:scrapers:wikitree'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js'),
-    schema = require('../schema');
+    schema = require('../lib/schema');
 
 var urls = [
   utils.urlPatternToRegex('https://www.wikitree.com/wiki/*-*')

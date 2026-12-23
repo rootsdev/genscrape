@@ -15,15 +15,15 @@
             {
               "parts": [
                 {
-                  "value": "Thomas York",
+                  "value": "Thomas",
                   "type": "http://gedcomx.org/Given"
                 },
                 {
-                  "value": "",
+                  "value": "York",
                   "type": "http://gedcomx.org/Surname"
                 },
                 {
-                  "value": " Sr",
+                  "value": "Sr",
                   "type": "http://gedcomx.org/Suffix"
                 }
               ]

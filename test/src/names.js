@@ -1,7 +1,7 @@
 var expect = require('chai').expect,
     GedcomX = require('gedcomx-js');
 
-require('../../src/gedx-extensions');
+require('../../src/lib/gedx-extensions');
 
 describe('Name.createFromString', function(){
 

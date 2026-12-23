@@ -21,6 +21,12 @@ module.exports = function(env) {
     target: ['web', 'es5'],
     context: __dirname,
     entry: './src/main.js',
+    resolve: {
+      alias: {
+        // Keep the Node `fs` loader out of the browser bundle.
+        [path.resolve(__dirname, 'src/lib/load-scrapers.js')]: path.resolve(__dirname, 'src/lib/load-scrapers.webpack.js')
+      }
+    },
     devtool: false,
     performance: {
       hints: false

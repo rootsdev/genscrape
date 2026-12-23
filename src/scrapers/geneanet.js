@@ -1,5 +1,5 @@
 var debug = require('debug')('genscrape:scrapers:geneanet'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');
 
 // Geneanet trees (GeneWeb) person pages. A person page has both the owner's

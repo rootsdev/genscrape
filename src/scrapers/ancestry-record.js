@@ -1,8 +1,8 @@
 var debug = require('debug')('genscrape:scrapers:ancestry-record'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js'),
-    HorizontalTable = require('../HorizontalTable'),
-    VerticalTable = require('../VerticalTable');
+    HorizontalTable = require('../lib/HorizontalTable'),
+    VerticalTable = require('../lib/VerticalTable');
 
 var urls = [
   utils.urlPatternToRegex('https://search.ancestry.(ca|co.uk|com|com.au)/cgi-bin/sse.dll*'),

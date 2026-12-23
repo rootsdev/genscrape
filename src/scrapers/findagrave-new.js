@@ -1,5 +1,6 @@
 var debug = require('debug')('genscrape:scrapers:findagrave-new'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
+    findagraveName = require('../lib/findagrave-name'),
     GedcomX = require('gedcomx-js');
 
 var urls = [
@@ -33,7 +34,9 @@ function run(emitter){
   
   gedx.addPerson(primaryPerson);
   
-  primaryPerson.addName(getName());
+  getNames().forEach(function(name){
+    primaryPerson.addName(name);
+  });
   primaryPerson.addFact(getBirthFact());
   primaryPerson.addFact(getDeathFact());
   primaryPerson.addFact(getBurialFact());
@@ -139,46 +142,23 @@ function run(emitter){
 }
 
 /**
- * Create GedcomX.Name from the name string.
- * 
- * @returns {GedcomX.Name}
+ * Create GedcomX.Name values from the memorial heading.
+ *
+ * Italic maiden names are kept as a BirthName. Whitespace around commas
+ * (e.g. "Thomas York , Sr") is normalized so the suffix stays a suffix.
+ *
+ * @returns {GedcomX.Name[]}
  */
-function getName(){
+function getNames(){
   var h1 = document.getElementById('bio-name');
   if(h1){
-    // Current pages append badges (Veteran, Famous memorial) as child
-    // elements, so read only the heading's own text.
-    var nameText = Array.from(h1.childNodes).filter(function(node){
-      return node.nodeType === 3;
-    }).map(function(node){
-      return node.textContent;
-    }).join(' ').replace(/\s+/g, ' ').trim() || h1.textContent.trim();
-    var suffix, parts = nameText.split(',');
-    if(parts.length > 1){
-      suffix = parts[1];
-      nameText = parts[0];
+    var heading = findagraveName.readHeading(h1);
+    if(!heading.nameText && !heading.maiden){
+      heading.nameText = h1.textContent.trim();
     }
-    parts = utils.splitName(nameText);
-    var nameForm = {
-      parts: [
-        {
-          type: 'http://gedcomx.org/Given',
-          value: parts[0]
-        },
-        {
-          type: 'http://gedcomx.org/Surname',
-          value: parts[1]
-        }
-      ]
-    };
-    if(suffix){
-      nameForm.parts.push({
-        type: 'http://gedcomx.org/Suffix',
-        value: suffix
-      });
-    }
-    return GedcomX.Name().addNameForm(nameForm);
+    return findagraveName.namesFromHeading(heading.nameText, heading.maiden);
   }
+  return [];
 }
 
 /**

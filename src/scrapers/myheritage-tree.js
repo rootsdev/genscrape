@@ -1,5 +1,5 @@
 var debug = require('debug')('genscrape:scrapers:myheritage-tree'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');
 
 var endpoint = '/FP/API/FamilyTree/get-extended-card-content.php';

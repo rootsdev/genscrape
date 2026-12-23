@@ -1,5 +1,5 @@
 var debug = require('debug')('genscrape:scrapers:familysearch-ancestors-public'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');
 
 var urls = [

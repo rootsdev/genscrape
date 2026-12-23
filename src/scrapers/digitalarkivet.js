@@ -1,5 +1,5 @@
 var debug = require('debug')('genscrape:scrapers:digitalarkivet'),
-    utils = require('../utils'),
+    utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');
 
 // Matches census person pages (/en/census/person/pf...) and church book / other
