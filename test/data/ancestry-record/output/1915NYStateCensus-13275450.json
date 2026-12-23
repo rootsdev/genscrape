@@ -1,0 +1,188 @@
+{
+  "description": "#2",
+  "persons": [
+    {
+      "id": "2703:13275450",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://ancestry:record/2703:13275450"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Mamie Sassano",
+              "parts": [
+                {
+                  "value": "Mamie",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Sassano",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "abt 1896"
+          },
+          "place": {
+            "original": "United States"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Residence",
+          "date": {
+            "original": "1915",
+            "formal": "+1915"
+          },
+          "place": {
+            "original": "New York, Kings"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Immigration",
+          "date": {
+            "original": "about 1896",
+            "formal": "A+1896"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Race",
+          "value": "White"
+        }
+      ],
+      "sources": [
+        {
+          "description": "#2"
+        }
+      ]
+    },
+    {
+      "id": "2703:13275449",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://ancestry:record/2703:13275449"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "William Sassano",
+              "parts": [
+                {
+                  "value": "William",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Sassano",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org",
+          "date": {
+            "original": "about 1889",
+            "formal": "A+1889"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#2"
+        }
+      ]
+    },
+    {
+      "id": "2703:13275451",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://ancestry:record/2703:13275451"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Lena Sassano",
+              "parts": [
+                {
+                  "value": "Lena",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Sassano",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org",
+          "date": {
+            "original": "about 1907",
+            "formal": "A+1907"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#2"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "about": "https://www.ancestry.com/search/collections/2703/records/13275450",
+      "titles": [
+        {
+          "value": "Mamie Sassano in the New York, U.S., State Census, 1915"
+        }
+      ],
+      "citations": [
+        {
+          "value": "New York State Archives; Albany, New York; State Population Census Schedules, 1915; Election District: 28; Assembly District: 18; City: New York; County: Kings; Page: 12"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      },
+      "id": "2"
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Ancestry"
+        }
+      ],
+      "homepage": {
+        "resource": "http://www.ancestry.com"
+      }
+    }
+  ]
+}

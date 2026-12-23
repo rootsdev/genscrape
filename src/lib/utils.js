@@ -43,6 +43,25 @@ utils.splitName = function(name) {
 };
 
 /**
+ * Common generational and professional suffixes found in genealogy names.
+ * Keys are lowercase with periods removed so "Jr.", "JR", and "jr" match.
+ */
+var NAME_SUFFIXES = {
+  jr: true,
+  sr: true,
+  ii: true,
+  iii: true,
+  iv: true,
+  v: true,
+  vi: true,
+  esq: true,
+  md: true,
+  phd: true,
+  dds: true,
+  jd: true
+};
+
+/**
  * Pull a quoted nickname out of a display name.
  * Matches John "Jack" Smith and John 'Jack' Smith without treating
  * apostrophes in names such as O'Brien as nicknames.
@@ -67,6 +86,49 @@ utils.extractNickname = function(name) {
 
   return { name: cleaned, nickname: nickname };
 };
+
+/**
+ * Detect a trailing name suffix such as Jr, Sr., III, or MD.
+ * Handles both comma-separated ("John Smith, Jr.") and spaced ("John Smith Jr") forms.
+ *
+ * @param {String} name
+ * @returns {{name: String, suffix: String}}
+ */
+utils.extractNameSuffix = function(name) {
+  if(typeof name !== 'string' || !name){
+    return { name: name || '', suffix: '' };
+  }
+
+  var trimmed = name.replace(/\s+/g, ' ').trim(),
+      commaMatch = trimmed.match(/^(.*?),\s*([^,]+)$/),
+      parts, candidate, normalized;
+
+  if(commaMatch && isNameSuffix(commaMatch[2])){
+    return {
+      name: commaMatch[1].trim(),
+      suffix: commaMatch[2].trim()
+    };
+  }
+
+  parts = trimmed.split(' ');
+  if(parts.length > 1){
+    candidate = parts[parts.length - 1];
+    if(isNameSuffix(candidate)){
+      parts.pop();
+      return {
+        name: parts.join(' '),
+        suffix: candidate
+      };
+    }
+  }
+
+  return { name: trimmed, suffix: '' };
+};
+
+function isNameSuffix(value){
+  var normalized = String(value || '').toLowerCase().replace(/\./g, '').trim();
+  return !!NAME_SUFFIXES[normalized];
+}
 
 /**
  * Takes in a simple url match pattern and returns a regex

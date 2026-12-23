@@ -1,0 +1,84 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "BMD:D:1837:4:CT:001403:009",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://findmypast:record/BMD:D:1837:4:CT:001403:009"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "John",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Smith",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "1837, quarter 4"
+          },
+          "place": {
+            "original": "Luton, Bedfordshire, England"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "about": "https://www.findmypast.com/transcript?id=BMD%2FD%2F1837%2F4%2FCT%2F001403%2F009&tab=this",
+      "titles": [
+        {
+          "value": "John Smith in England & Wales Deaths 1837-2007"
+        }
+      ],
+      "citations": [
+        {
+          "value": "England & Wales Deaths 1837-2007, database, findmypast (https://www.findmypast.com/transcript?id=BMD%2FD%2F1837%2F4%2FCT%2F001403%2F009&tab=this : accessed 17 April 2013), entry for John Smith."
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      },
+      "id": "1"
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "findmypast"
+        }
+      ],
+      "homepage": {
+        "resource": "http://www.findmypast.com"
+      }
+    }
+  ]
+}

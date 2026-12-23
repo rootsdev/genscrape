@@ -3,7 +3,10 @@ var debug = require('debug')('genscrape:scrapers:familysearch-ancestor'),
     GedcomX = require('gedcomx-js');
 
 var urls = [
-  utils.urlPatternToRegex("https://www.familysearch.org/tree/*")
+  utils.urlPatternToRegex("https://www.familysearch.org/tree/*"),
+  utils.urlPatternToRegex("https://www.familysearch.org/*/tree/*"),
+  utils.urlPatternToRegex("https://familysearch.org/tree/*"),
+  utils.urlPatternToRegex("https://familysearch.org/*/tree/*")
 ];
 
 module.exports = function(register){
@@ -35,9 +38,9 @@ function processUrl(emitter) {
   debug('processUrl');
 
   // Try to get a personId
-  if(window.location.pathname.indexOf('/tree/person/') === 0){
+  if(window.location.pathname.indexOf('/tree/person/') !== -1){
     
-    var personId = window.location.pathname.split('/')[4];
+    var personId = getPersonIdFromPath(window.location.pathname);
     
     // If we have a personId and we are in the ancestor view then fetch the data
     if(personId) {
@@ -96,8 +99,10 @@ function processUrl(emitter) {
               resource: '#agent'
             });
           }
-          
-          emitter.emit('data', gedx);
+
+          attachPersonSources(gedx, personId, function(){
+            emitter.emit('data', gedx);
+          });
         }
       });
       
@@ -122,4 +127,157 @@ function getPersonAndRelationships(personId, callback){
   utils.getJSON('https://www.familysearch.org/platform/tree/persons/' + personId + '?relatives', {
     'X-FS-Feature-Tag': 'consolidate-redundant-resources'
   }, callback);
+}
+
+/**
+ * Person pages use /tree/person/{view}/{pid} and localized /en/tree/person/{view}/{pid}.
+ *
+ * @param {String} pathname
+ * @returns {String}
+ */
+function getPersonIdFromPath(pathname){
+  var parts = pathname.split('/').filter(Boolean),
+      personIndex = parts.indexOf('person');
+  if(personIndex === -1){
+    return '';
+  }
+  // /tree/person/details/K2HD-1TC or /tree/person/sources/LQRG-321
+  if(parts[personIndex + 2]){
+    return parts[personIndex + 2];
+  }
+  return parts[personIndex + 1] || '';
+}
+
+/**
+ * Fetch sources attached to the person and add them to the GEDCOM X document.
+ * Failures are ignored so a missing sources endpoint still returns the person.
+ */
+function attachPersonSources(gedx, personId, done){
+  var sourceIds = collectSourceIds(gedx, personId);
+
+  function finish(error, payload){
+    if(!error && payload){
+      addSourcesToGedx(gedx, personId, payload);
+    }
+    done();
+  }
+
+  if(sourceIds.length){
+    utils.getJSON(
+      'https://www.familysearch.org/service/tree/links/sources/' + sourceIds.join(',') + '?readExternalData=true',
+      function(error, json){
+        if(!error && json){
+          finish(null, json);
+        } else {
+          fetchPlatformSources(personId, finish);
+        }
+      }
+    );
+  } else {
+    fetchPlatformSources(personId, finish);
+  }
+}
+
+function fetchPlatformSources(personId, callback){
+  utils.getJSON('https://www.familysearch.org/platform/tree/persons/' + personId + '/sources', function(error, json){
+    if(!error && json){
+      callback(null, json);
+    } else {
+      callback(null, { sources: [] });
+    }
+  });
+}
+
+function collectSourceIds(gedx, personId){
+  var ids = [],
+      seen = {},
+      person = gedx.getPersons().filter(function(p){ return p.getId() === personId; })[0],
+      refs, i, id;
+
+  function addId(value){
+    if(!value){
+      return;
+    }
+    value = String(value).replace(/^#/, '');
+    if(value && !seen[value] && value.indexOf('SD-') !== 0){
+      seen[value] = true;
+      ids.push(value);
+    }
+  }
+
+  if(person && person.getSources){
+    refs = person.getSources() || [];
+    for(i = 0; i < refs.length; i++){
+      addId(refs[i].getDescription && refs[i].getDescription());
+    }
+  }
+
+  // Some tree payloads list source ids on the person JSON itself.
+  if(person && person.sources){
+    for(i = 0; i < person.sources.length; i++){
+      addId(person.sources[i].descriptionId || person.sources[i].description);
+    }
+  }
+
+  return ids;
+}
+
+function addSourcesToGedx(gedx, personId, payload){
+  var person = gedx.getPersons().filter(function(p){ return p.getId() === personId; })[0],
+      descriptions = payload.sourceDescriptions || [],
+      sources = payload.sources || [],
+      i, description, source;
+
+  for(i = 0; i < descriptions.length; i++){
+    description = GedcomX.SourceDescription(descriptions[i]);
+    if(!description.getId()){
+      description.setId(gedx.generateId());
+    }
+    addSourceDescription(gedx, description);
+    addPersonSource(person, description.getId());
+  }
+
+  for(i = 0; i < sources.length; i++){
+    source = sources[i] || {};
+    if(source.tombstoned){
+      continue;
+    }
+    description = GedcomX.SourceDescription()
+      .setId(source.id || gedx.generateId())
+      .addTitle({ value: source.title || source.fsCollectionTitle || 'FamilySearch source' });
+    if(source.citation){
+      description.addCitation({ value: source.citation });
+    }
+    if(source.uri && source.uri.uri){
+      description.setAbout(source.uri.uri);
+    } else if(source.fsRecordUri){
+      description.setAbout('https://www.familysearch.org' + source.fsRecordUri);
+    }
+    addSourceDescription(gedx, description);
+    addPersonSource(person, description.getId());
+  }
+}
+
+function addSourceDescription(gedx, description){
+  var existing = gedx.getSourceDescriptions().filter(function(d){
+    return d.getId() === description.getId();
+  })[0];
+  if(!existing){
+    gedx.addSourceDescription(description);
+  }
+}
+
+function addPersonSource(person, descriptionId){
+  var refs, i, desc;
+  if(!person || !descriptionId){
+    return;
+  }
+  refs = person.getSources() || [];
+  for(i = 0; i < refs.length; i++){
+    desc = refs[i].getDescription && refs[i].getDescription();
+    if(desc === '#' + descriptionId || desc === descriptionId){
+      return;
+    }
+  }
+  person.addSource({ description: '#' + descriptionId });
 }

@@ -1,0 +1,243 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "123456:987654321",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://ancestry:tree/person:123456:987654321"
+        ]
+      },
+      "principal": true,
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "John Sample, Jr.",
+              "parts": [
+                {
+                  "value": "John",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Sample",
+                  "type": "http://gedcomx.org/Surname"
+                },
+                {
+                  "value": "Jr.",
+                  "type": "http://gedcomx.org/Suffix"
+                }
+              ]
+            }
+          ],
+          "type": "http://gedcomx.org/BirthName"
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "1900"
+          },
+          "place": {
+            "original": "Illinois, USA"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        },
+        {
+          "description": "#2"
+        },
+        {
+          "description": "#3"
+        },
+        {
+          "description": "#4"
+        },
+        {
+          "description": "#5"
+        },
+        {
+          "description": "#6"
+        },
+        {
+          "description": "#7"
+        },
+        {
+          "description": "#8"
+        },
+        {
+          "description": "#9"
+        },
+        {
+          "description": "#10"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "about": "https://www.ancestry.com/family-tree/person/tree/123456/person/987654321",
+      "titles": [
+        {
+          "value": "John Sample, Jr. - Ancestry Public Member Trees"
+        }
+      ],
+      "citations": [
+        {
+          "value": "\"Public Member Trees\", database, Ancestry.com (https://www.ancestry.com/family-tree/person/tree/123456/person/987654321 : accessed 17 April 2013), profile for John Sample, Jr.."
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      },
+      "id": "1"
+    },
+    {
+      "titles": [
+        {
+          "value": "Ancestry Family Trees"
+        }
+      ],
+      "citations": [
+        {
+          "value": "Ancestry Family Trees"
+        }
+      ],
+      "about": "https://www.ancestry.com/family-tree/pt/PersonMatch.aspx?tid=123456&pid=987654321&src=m",
+      "id": "2"
+    },
+    {
+      "titles": [
+        {
+          "value": "Cook County, Illinois Death Index, 1908-1988"
+        }
+      ],
+      "citations": [
+        {
+          "value": "Cook County, Illinois Death Index, 1908-1988"
+        }
+      ],
+      "about": "https://www.ancestry.com/search/collections/1501/records/4374332?tid=123456&pid=987654321&ssrc=pt",
+      "id": "3"
+    },
+    {
+      "titles": [
+        {
+          "value": "Free Access:  Africa, Asia and Europe, Passenger Lists of Displaced Persons, 1946-1971"
+        }
+      ],
+      "citations": [
+        {
+          "value": "Arolesn Archives; Bad Arlosen, Germany"
+        }
+      ],
+      "about": "https://www.ancestry.com/search/collections/61704/records/1087347?tid=123456&pid=987654321&ssrc=pt",
+      "id": "4"
+    },
+    {
+      "titles": [
+        {
+          "value": "Free Access:  Europe, Registration of Foreigners and German Persecutees, 1939-1947"
+        }
+      ],
+      "citations": [
+        {
+          "value": "Arolsen Archives, Digital Archive; Bad Arolsen, Germany; Lists of Persecutees 2.1.1.1"
+        }
+      ],
+      "about": "https://www.ancestry.com/search/collections/61758/records/4941887?tid=123456&pid=987654321&ssrc=pt",
+      "id": "5"
+    },
+    {
+      "titles": [
+        {
+          "value": "New Hampshire, U.S., Marriage Records, 1700-1971"
+        }
+      ],
+      "citations": [
+        {
+          "value": "New Hampshire Department of Health; Concord, New Hampshire; New Hampshire Marriage Records, 1700-1969"
+        }
+      ],
+      "about": "https://www.ancestry.com/search/collections/61836/records/105632984?tid=123456&pid=987654321&ssrc=pt",
+      "id": "6"
+    },
+    {
+      "titles": [
+        {
+          "value": "New York Passenger Lists, 1820-1957"
+        }
+      ],
+      "citations": [
+        {
+          "value": "Year: 1951; Arrival:  , ; Microfilm serial: T715; Microfilm roll: T715_7938; Line: ; List number: ."
+        }
+      ],
+      "about": "https://www.ancestry.com/search/collections/7488/records/3026579194?tid=123456&pid=987654321&ssrc=pt",
+      "id": "7"
+    },
+    {
+      "titles": [
+        {
+          "value": "New York Passenger Lists, 1820-1957"
+        }
+      ],
+      "citations": [
+        {
+          "value": "Year: 1951; Arrival:  , ; Microfilm serial: T715; Microfilm roll: T715_7938; Line: ; List number: ."
+        }
+      ],
+      "about": "https://www.ancestry.com/search/collections/7488/records/3026579195?tid=123456&pid=987654321&ssrc=pt",
+      "id": "8"
+    },
+    {
+      "titles": [
+        {
+          "value": "Newspapers.com Obituary Index, 1800s-current"
+        }
+      ],
+      "citations": [
+        {
+          "value": "The Boston Globe; Publication Date: 8 Jul 2007; Publication Place: Boston, Massachusetts, United States of America"
+        }
+      ],
+      "about": "https://www.ancestry.com/search/collections/61843/records/675357044?tid=123456&pid=987654321&ssrc=pt",
+      "id": "9"
+    },
+    {
+      "titles": [
+        {
+          "value": "U.S. City Directories, 1821-1989"
+        }
+      ],
+      "citations": [
+        {
+          "value": "U.S. City Directories, 1821-1989"
+        }
+      ],
+      "about": "https://www.ancestry.com/search/collections/2469/records/1461368342?tid=123456&pid=987654321&ssrc=pt",
+      "id": "10"
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Ancestry"
+        }
+      ],
+      "homepage": {
+        "resource": "http://www.ancestry.com"
+      }
+    }
+  ]
+}

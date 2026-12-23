@@ -34,6 +34,47 @@ describe('utils', function(){
     
   });
 
+  describe('extractNameSuffix', function(){
+
+    it('extracts comma-separated generational suffixes', function(){
+      expect(utils.extractNameSuffix('John Smith, Jr.')).to.deep.equal({
+        name: 'John Smith',
+        suffix: 'Jr.'
+      });
+      expect(utils.extractNameSuffix('John Smith, Jr')).to.deep.equal({
+        name: 'John Smith',
+        suffix: 'Jr'
+      });
+    });
+
+    it('extracts spaced suffixes and professional titles', function(){
+      expect(utils.extractNameSuffix('John Smith Jr')).to.deep.equal({
+        name: 'John Smith',
+        suffix: 'Jr'
+      });
+      expect(utils.extractNameSuffix('John Smith III')).to.deep.equal({
+        name: 'John Smith',
+        suffix: 'III'
+      });
+      expect(utils.extractNameSuffix('Jane Doe MD')).to.deep.equal({
+        name: 'Jane Doe',
+        suffix: 'MD'
+      });
+      expect(utils.extractNameSuffix('Jane Doe PhD')).to.deep.equal({
+        name: 'Jane Doe',
+        suffix: 'PhD'
+      });
+    });
+
+    it('leaves names without a known suffix unchanged', function(){
+      expect(utils.extractNameSuffix('Frank Van Sky')).to.deep.equal({
+        name: 'Frank Van Sky',
+        suffix: ''
+      });
+    });
+
+  });
+
   describe('extractNickname', function(){
 
     it('extracts double-quoted nicknames', function(){

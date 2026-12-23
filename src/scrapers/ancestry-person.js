@@ -128,7 +128,7 @@ function process(emitter, $dom){
   
   // Process the names. The first name is the birth name; later names are aliases.
   facts.getCardTitles('name').forEach(function(nameText, index){
-    var name = GedcomX.Name.createFromString(nameText);
+    var name = createAncestryName(nameText);
     if(name){
       name.setType(index === 0 ? 'http://gedcomx.org/BirthName' : 'http://gedcomx.org/AlsoKnownAs');
       primaryPerson.addName(name);
@@ -266,9 +266,10 @@ function process(emitter, $dom){
       resource: '#agent'
     });
   gedx.addSourceDescriptionToAll(sourceDescription);
-  
-  // TODO: include sources listed in this profile and try to figure out which
-  // facts they are listed as supporting
+
+  // Attach sources listed on the profile. Modern pages embed PersonSources in
+  // #person-data; older factsbody HTML lists source cards in #sourcesSection.
+  addAttachedSources(gedx, primaryPerson, $dom);
   
   emitter.emit('data', gedx);
 }
@@ -298,7 +299,8 @@ function getPersonFromCard(gedx, $card){
     identifiers: {
       'genscrape': getRecordIdentifier($card.href)
     }
-  }).addSimpleName(getPersonName($card));
+  });
+  addAncestryName(person, getPersonName($card));
   var genderType = getCardGender($card);
   if(genderType){
     person.setGender({
@@ -579,4 +581,145 @@ function getRecordId(url) {
 
 function getRecordIdentifier(url) {
   return 'genscrape://ancestry:tree/person:' + getRecordId(url);
+}
+
+function addAncestryName(person, nameText){
+  var name = createAncestryName(nameText);
+  if(name){
+    person.addName(name);
+  }
+}
+
+function createAncestryName(nameText){
+  var extracted, name, form;
+  if(!nameText){
+    return;
+  }
+  extracted = utils.extractNameSuffix(nameText);
+  name = GedcomX.Name.createFromString(extracted.suffix ? extracted.name : nameText);
+  if(name && extracted.suffix){
+    form = name.getNameForms()[0];
+    form.setFullText(nameText);
+    form.addPart({
+      type: 'http://gedcomx.org/Suffix',
+      value: extracted.suffix
+    });
+  }
+  return name;
+}
+
+/**
+ * Add attached profile sources as SourceDescriptions and point the principal
+ * person at them. Existing tree citation stays the document description.
+ */
+function addAttachedSources(gedx, primaryPerson, $dom){
+  var sources = readPersonSources($dom).concat(readPersonSources(document)),
+      seen = {},
+      i, source, description, about, citation;
+
+  // Prefer structured PersonSources; fall back to source cards in the facts HTML.
+  if(!sources.length){
+    sources = readSourceCards($dom);
+  }
+
+  for(i = 0; i < sources.length; i++){
+    source = sources[i];
+    if(!source || !source.title){
+      continue;
+    }
+    about = absolutizeAncestryUrl(source.url);
+    citation = source.detail || source.title;
+    if(about && seen[about]){
+      continue;
+    }
+    if(about){
+      seen[about] = true;
+    } else if(seen[source.title + '|' + citation]){
+      continue;
+    } else {
+      seen[source.title + '|' + citation] = true;
+    }
+
+    description = GedcomX.SourceDescription()
+      .addTitle({ value: source.title })
+      .addCitation({ value: citation });
+    if(about){
+      description.setAbout(about);
+    }
+    gedx.addSourceDescription(description);
+    primaryPerson.addSource({
+      description: '#' + description.getId()
+    });
+  }
+}
+
+function readPersonSources(root){
+  var script, data, list, i, item, sources = [];
+  if(!root || !root.querySelector){
+    return sources;
+  }
+  script = root.querySelector('#person-data');
+  if(!script){
+    return sources;
+  }
+  try {
+    data = JSON.parse(script.textContent);
+  } catch(e) {
+    debug('person-data parse failed', e);
+    return sources;
+  }
+  list = data.PersonSources || data.personSources || [];
+  for(i = 0; i < list.length; i++){
+    item = list[i] || {};
+    sources.push({
+      title: item.Title || item.title,
+      detail: item.Detail || item.detail,
+      url: item.ViewRecordUrl || item.viewRecordUrl
+    });
+  }
+  return sources;
+}
+
+function readSourceCards($dom){
+  var cards = $dom.querySelectorAll('#sourcesSection .factItemSource'),
+      sources = [],
+      i, card, id, title, url, detail;
+
+  for(i = 0; i < cards.length; i++){
+    card = cards[i];
+    id = (card.id || '').replace(/^si/, '');
+    title = hiddenValue($dom, 'title' + id) || textOf(card.querySelector('h4'));
+    url = hiddenValue($dom, 'viewRecordLink' + id);
+    detail = title;
+    if(title){
+      sources.push({
+        title: title,
+        detail: detail,
+        url: url
+      });
+    }
+  }
+  return sources;
+}
+
+function hiddenValue($dom, id){
+  var el = $dom.querySelector('#' + id);
+  return el ? (el.value || el.getAttribute('value') || '') : '';
+}
+
+function textOf(el){
+  return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+}
+
+function absolutizeAncestryUrl(url){
+  if(!url){
+    return '';
+  }
+  if(/^https?:\/\//i.test(url)){
+    return url;
+  }
+  if(url.charAt(0) === '/'){
+    return window.location.protocol + '//' + window.location.host + url;
+  }
+  return url;
 }
