@@ -1,5 +1,7 @@
 var helpers = require('../../testHelpers'),
     genscrape = require('../../../'),
+    expect = require('chai').expect,
+    ancestry = require('../../../src/lib/ancestry'),
     setupTest = helpers.createTestRunner('ancestry-record');
     
 describe('ancestry-record', function(){
@@ -93,5 +95,108 @@ describe('ancestry-record', function(){
         });
     });
   });
+
+  describe('country domains', function(){
+
+    ancestry.COUNTRY_TLDS.forEach(function(tld){
+      it('matches record URLs on .' + tld, function(){
+        expect(matchesRecordUrl('https://search.ancestry.' + tld + '/cgi-bin/sse.dll?db=1880usfedcen&h=2376696&indiv=try')).to.equal(true);
+        expect(matchesRecordUrl('https://search.ancestryinstitution.' + tld + '/cgi-bin/sse.dll?db=1880usfedcen&h=2376696')).to.equal(true);
+        expect(matchesRecordUrl('https://search.ancestrylibrary.' + tld + '/cgi-bin/sse.dll?indiv=1&db=ssdi&h=64142243')).to.equal(true);
+        expect(matchesRecordUrl('https://www.ancestry.' + tld + '/discoveryui-content/view/154240314:2442')).to.equal(true);
+        expect(matchesRecordUrl('https://www.ancestry.' + tld + '/search/collections/2703/records/13275450')).to.equal(true);
+      });
+    });
+
+    [
+      { tld: 'co.uk', searchHost: 'search.ancestry.co.uk', wwwHost: 'www.ancestry.co.uk' },
+      { tld: 'ca', searchHost: 'search.ancestry.ca', wwwHost: 'www.ancestry.ca' },
+      { tld: 'com.au', searchHost: 'search.ancestry.com.au', wwwHost: 'www.ancestry.com.au' },
+      { tld: 'de', searchHost: 'search.ancestry.de', wwwHost: 'www.ancestry.de' },
+      { tld: 'fr', searchHost: 'search.ancestry.fr', wwwHost: 'www.ancestry.fr' }
+    ].forEach(function(domain){
+      it('scrapes a search record on .' + domain.tld, scrapeRecordOnDomain(
+        domain,
+        'https://' + domain.searchHost + '/cgi-bin/sse.dll?db=1880usfedcen&h=2376696&indiv=try',
+        '1880-2376696',
+        'Frank Van Sky',
+        '1880usfedcen:2376696'
+      ));
+
+      it('scrapes a collection record on .' + domain.tld, scrapeRecordOnDomain(
+        domain,
+        'https://' + domain.wwwHost + '/search/collections/2703/records/13275450',
+        '1915NYStateCensus-13275450',
+        'Mamie Sassano',
+        '2703:13275450'
+      ));
+    });
+
+    it('scrapes a discoveryui record on .co.uk', scrapeRecordOnDomain(
+      { tld: 'co.uk' },
+      'https://www.ancestry.co.uk/discoveryui-content/view/154240314:2442',
+      '1940usfedcen-154240314',
+      null,
+      null
+    ));
+
+    it('scrapes a discoveryui record on .de', scrapeRecordOnDomain(
+      { tld: 'de' },
+      'https://www.ancestry.de/discoveryui-content/view/154240314:2442',
+      '1940usfedcen-154240314',
+      null,
+      null
+    ));
+
+  });
   
 });
+
+function matchesRecordUrl(url){
+  var sites = genscrape.getSupportedSites(),
+      site = sites.filter(function(entry){ return entry.id === 'ancestry-record'; })[0];
+  return site.patterns.some(function(pattern){
+    return regexFromPattern(pattern).test(url);
+  });
+}
+
+function regexFromPattern(pattern){
+  var lastSlash = pattern.lastIndexOf('/');
+  return new RegExp(pattern.slice(1, lastSlash), pattern.slice(lastSlash + 1));
+}
+
+function scrapeRecordOnDomain(domain, url, fixtureName, expectedName, expectedId){
+  return function(done){
+    var filePath = __dirname + '/../../data/ancestry-record/pages/' + fixtureName + '.html';
+    helpers.mockDom(url, filePath, function(){
+      genscrape({ generic: false })
+        .on('data', function(data){
+          var json = data.toJSON(),
+              person = json.persons.filter(function(entry){ return entry.principal; })[0],
+              agent = json.agents[0],
+              source = json.sourceDescriptions.filter(function(entry){
+                return entry.about === url;
+              })[0];
+
+          if(expectedName){
+            expect(person.names[0].nameForms[0].fullText).to.equal(expectedName);
+          } else {
+            expect(person.names[0].nameForms[0].fullText).to.be.a('string').and.not.empty;
+          }
+          if(expectedId){
+            expect(person.id).to.equal(expectedId);
+          }
+          expect(agent.homepage.resource).to.equal('http://www.ancestry.' + domain.tld);
+          expect(source).to.exist;
+          done();
+        })
+        .on('error', done)
+        .on('noMatch', function(){
+          done(new Error('expected ancestry-record to match ' + url));
+        })
+        .on('noData', function(){
+          done(new Error('expected ancestry-record data on ' + url));
+        });
+    });
+  };
+}

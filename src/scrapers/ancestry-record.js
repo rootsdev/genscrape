@@ -1,17 +1,20 @@
 var debug = require('debug')('genscrape:scrapers:ancestry-record'),
     utils = require('../lib/utils'),
+    ancestry = require('../lib/ancestry'),
     GedcomX = require('gedcomx-js'),
     HorizontalTable = require('../lib/HorizontalTable'),
     VerticalTable = require('../lib/VerticalTable');
 
 var urls = [
-  utils.urlPatternToRegex('https://search.ancestry.(ca|co.uk|com|com.au)/cgi-bin/sse.dll*'),
-  utils.urlPatternToRegex('https://search.ancestryinstitution.(ca|co.uk|com|com.au)/cgi-bin/sse.dll*'),
-  utils.urlPatternToRegex('https://search.ancestrylibrary.(ca|com|com.au)/cgi-bin/sse.dll*'),
-  utils.urlPatternToRegex('https://www.ancestry.com/discoveryui-content/view/*'),
-  utils.urlPatternToRegex('https://www.ancestry.(ca|co.uk|com|com.au)/search/collections/*/records/*'),
-  utils.urlPatternToRegex('https://www.ancestryinstitution.(ca|co.uk|com|com.au)/search/collections/*/records/*'),
-  utils.urlPatternToRegex('https://www.ancestrylibrary.(ca|com|com.au)/search/collections/*/records/*')
+  ancestry.urlPattern('https://search.ancestry.{tld}/cgi-bin/sse.dll*'),
+  ancestry.urlPattern('https://search.ancestryinstitution.{tld}/cgi-bin/sse.dll*'),
+  ancestry.urlPattern('https://search.ancestrylibrary.{tld}/cgi-bin/sse.dll*'),
+  ancestry.urlPattern('https://www.ancestry.{tld}/discoveryui-content/view/*'),
+  ancestry.urlPattern('https://www.ancestryinstitution.{tld}/discoveryui-content/view/*'),
+  ancestry.urlPattern('https://www.ancestrylibrary.{tld}/discoveryui-content/view/*'),
+  ancestry.urlPattern('https://www.ancestry.{tld}/search/collections/*/records/*'),
+  ancestry.urlPattern('https://www.ancestryinstitution.{tld}/search/collections/*/records/*'),
+  ancestry.urlPattern('https://www.ancestrylibrary.{tld}/search/collections/*/records/*')
 ];
 
 var eventsConfig = [
@@ -401,7 +404,7 @@ function setup(emitter) {
       value: 'Ancestry'
     })
     .setHomepage({
-      resource: 'http://www.ancestry' + utils.getDomain()
+      resource: ancestry.homepage()
     });
   gedx.addAgent(agent);
   
