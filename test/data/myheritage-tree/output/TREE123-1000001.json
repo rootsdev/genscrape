@@ -1,0 +1,324 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "1000001",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://myheritage:tree/person:TREE123:1000001"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Theodore Robert York",
+              "parts": [
+                {
+                  "type": "http://gedcomx.org/Given",
+                  "value": "Theodore Robert"
+                },
+                {
+                  "type": "http://gedcomx.org/Surname",
+                  "value": "York"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "4 May 1926"
+          },
+          "place": {
+            "original": "Mitchel Field, Hempstead, New York, United States"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "22 Feb 2009"
+          },
+          "place": {
+            "original": "Sandy, Salt Lake, Utah, United States"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Occupation",
+          "value": "Engineer"
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "id": "1000002",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://myheritage:tree/person:TREE123:1000002"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Helen Gertrude Zierak",
+              "parts": [
+                {
+                  "type": "http://gedcomx.org/Given",
+                  "value": "Helen Gertrude"
+                },
+                {
+                  "type": "http://gedcomx.org/Surname",
+                  "value": "Zierak"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "id": "1000003",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://myheritage:tree/person:TREE123:1000003"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Theodore Yurkiewicz",
+              "parts": [
+                {
+                  "type": "http://gedcomx.org/Given",
+                  "value": "Theodore"
+                },
+                {
+                  "type": "http://gedcomx.org/Surname",
+                  "value": "Yurkiewicz"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "id": "1000004",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://myheritage:tree/person:TREE123:1000004"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Margaret York",
+              "parts": [
+                {
+                  "type": "http://gedcomx.org/Given",
+                  "value": "Margaret"
+                },
+                {
+                  "type": "http://gedcomx.org/Surname",
+                  "value": "York"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "id": "1000005",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://myheritage:tree/person:TREE123:1000005"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "James York",
+              "parts": [
+                {
+                  "type": "http://gedcomx.org/Given",
+                  "value": "James"
+                },
+                {
+                  "type": "http://gedcomx.org/Surname",
+                  "value": "York"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "http://gedcomx.org/Couple",
+      "person1": {
+        "resource": "#1000003"
+      },
+      "person2": {
+        "resource": "#1000004"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#1000003"
+      },
+      "person2": {
+        "resource": "#1000001"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#1000004"
+      },
+      "person2": {
+        "resource": "#1000001"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/Couple",
+      "person1": {
+        "resource": "#1000001"
+      },
+      "person2": {
+        "resource": "#1000002"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#1000001"
+      },
+      "person2": {
+        "resource": "#1000005"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#1000002"
+      },
+      "person2": {
+        "resource": "#1000005"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "about": "https://www.myheritage.com/family-trees/york/TREE123?rootIndividualID=1000001",
+      "titles": [
+        {
+          "value": "Theodore Robert York - MyHeritage Tree"
+        }
+      ],
+      "citations": [
+        {
+          "value": "MyHeritage Family Trees (https://www.myheritage.com : accessed 17 April 2013), Person #TREE123:1000001 for Theodore Robert York."
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      },
+      "id": "1"
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "MyHeritage"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.myheritage.com"
+      }
+    }
+  ]
+}

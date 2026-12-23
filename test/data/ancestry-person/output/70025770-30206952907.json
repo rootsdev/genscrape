@@ -28,7 +28,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "type": "http://gedcomx.org/BirthName"
         },
         {
           "nameForms": [
@@ -45,7 +46,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "type": "http://gedcomx.org/AlsoKnownAs"
         }
       ],
       "facts": [
@@ -193,6 +195,9 @@
           ]
         }
       ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
       "facts": [
         {
           "type": "http://gedcomx.org/Birth",
@@ -241,6 +246,9 @@
           ]
         }
       ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
       "facts": [
         {
           "type": "http://gedcomx.org/Birth",
@@ -289,6 +297,9 @@
           ]
         }
       ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
       "facts": [
         {
           "type": "http://gedcomx.org/Birth",
@@ -337,6 +348,9 @@
           ]
         }
       ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
       "facts": [
         {
           "type": "http://gedcomx.org/Birth",
@@ -385,6 +399,9 @@
           ]
         }
       ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
       "facts": [
         {
           "type": "http://gedcomx.org/Birth",

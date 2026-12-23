@@ -1,0 +1,325 @@
+{
+  "description": "#7",
+  "persons": [
+    {
+      "id": "ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:1",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:1"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Albertus Henderikus",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Kleinenberg",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "id": "ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:3",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:3"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Albert Kasper",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Kleinenberg",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "id": "ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:4",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:4"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Dieuwkje",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Bosma",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "id": "ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:2",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:2"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Janna",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Moes",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "id": "ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:5",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:5"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Hendrikus",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Moes",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "id": "ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:6",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:6"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Geertje",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Hilberts",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:3"
+      },
+      "person2": {
+        "resource": "#ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:1"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:4"
+      },
+      "person2": {
+        "resource": "#ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:1"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/Couple",
+      "person1": {
+        "resource": "#ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:1"
+      },
+      "person2": {
+        "resource": "#ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:2"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Marriage",
+          "date": {
+            "original": "1931-05-22"
+          },
+          "place": {
+            "original": "Lonneker"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:5"
+      },
+      "person2": {
+        "resource": "#ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:2"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:6"
+      },
+      "person2": {
+        "resource": "#ens:4319e58e-3894-3f18-7a44-dacc65dcf90a:2"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "7",
+      "citations": [
+        {
+          "value": "Marriage Albertus Henderikus Kleinenberg & Janna Moes & Albert Kasper Kleinenberg & Dieuwkje Bosma & Hendrikus Moes & Geertje Hilberts on May 22, 1931 in Lonneker (Netherlands) (https://www.openarchieven.nl/ens:4319e58e-3894-3f18-7a44-dacc65dcf90a : accessed 17 April 2013)"
+        }
+      ],
+      "about": "https://www.openarchieven.nl/ens:4319e58e-3894-3f18-7a44-dacc65dcf90a",
+      "titles": [
+        {
+          "value": "Marriage Albertus Henderikus Kleinenberg & Janna Moes & Albert Kasper Kleinenberg & Dieuwkje Bosma & Hendrikus Moes & Geertje Hilberts on May 22, 1931 in Lonneker (Netherlands)"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Open Archives"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.openarch.nl"
+      }
+    }
+  ]
+}

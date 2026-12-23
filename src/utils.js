@@ -23,10 +23,49 @@ utils.getDateString = function(){
  */
 utils.splitName = function(name) {
   if(typeof name === 'string' && name) {
+    var trimmed = name.trim();
+
+    // ", Smith" or "Smith," means the given name is blank and the surname is known.
+    var leadingComma = trimmed.match(/^,\s*(.+)$/);
+    if(leadingComma){
+      return ['', leadingComma[1].trim()];
+    }
+    var trailingComma = trimmed.match(/^([^,]+?)\s*,$/);
+    if(trailingComma){
+      return ['', trailingComma[1].trim()];
+    }
+
+    // Preserve the original split, including names with trailing spaces.
     return name.split(/\s+(?=\S*$)/);
   } else {
     return ['',''];
   }
+};
+
+/**
+ * Pull a quoted nickname out of a display name.
+ * Matches John "Jack" Smith and John 'Jack' Smith without treating
+ * apostrophes in names such as O'Brien as nicknames.
+ *
+ * @param {String} name
+ * @returns {{name: String, nickname: String}}
+ */
+utils.extractNickname = function(name) {
+  if(typeof name !== 'string' || !name){
+    return { name: name || '', nickname: '' };
+  }
+
+  var match = name.match(/(^|\s)(["'])([^"']+)\2(?=\s|$)/);
+  if(!match){
+    return { name: name, nickname: '' };
+  }
+
+  var nickname = match[3].trim();
+  var cleaned = (name.slice(0, match.index) + match[1] + name.slice(match.index + match[0].length))
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return { name: cleaned, nickname: nickname };
 };
 
 /**
@@ -61,6 +100,9 @@ utils.getHashParts = function() {
  */
 utils.getQueryParams = function(url){
   var query = url ? url.split('?')[1] : window.location.search.substr(1);
+  if(!query){
+    return {};
+  }
   var paramArray = query.split("&");
   var params = {};
 

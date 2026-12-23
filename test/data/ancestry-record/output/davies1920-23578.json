@@ -32,7 +32,7 @@
       },
       "facts": [
         {
-          "type": "http://gedcomx.org/Ethnicity",
+          "type": "http://gedcomx.org/Race",
           "value": "W"
         },
         {

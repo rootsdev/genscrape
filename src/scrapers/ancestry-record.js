@@ -35,13 +35,12 @@ var eventsConfig = [
 ];
 
 var factsConfig = [
-  // TODO: change to use race; https://github.com/FamilySearch/gedcomx/issues/295
   {
-    regex: /^(color or )race$/,
-    type: 'http://gedcomx.org/Ethnicity'
+    regex: /^(color or )?race$/,
+    type: 'http://gedcomx.org/Race'
   },
   {
-    regex: /^ethnicity\/ nationality$/,
+    regex: /^ethnicity\/\s*nationality$/,
     type: 'http://gedcomx.org/Ethnicity'
   },
   {

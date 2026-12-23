@@ -70,22 +70,30 @@ GedcomX.Person.prototype.addNameFromParts = function(nameParts){
  */
 GedcomX.Name.createFromString = function(name){
   if(name){
-    var parts = utils.splitName(name),
+    var extracted = utils.extractNickname(name),
+        parts = utils.splitName(extracted.nickname ? extracted.name : name),
         nameForm = GedcomX.NameForm();
 
     nameForm.setFullText(name);
 
-    // Because we checked for a truthy value above, we know there is at least
-    // one character in the given string and thus there is at least a given name.
-    nameForm.addPart(GedcomX.NamePart({
+    if(parts[0]){
+      nameForm.addPart(GedcomX.NamePart({
         type: 'http://gedcomx.org/Given',
         value: parts[0]
       }));
+    }
 
     if(parts[1]){
       nameForm.addPart(GedcomX.NamePart({
         type: 'http://gedcomx.org/Surname',
         value: parts[1]
+      }));
+    }
+
+    if(extracted.nickname){
+      nameForm.addPart(GedcomX.NamePart({
+        type: 'http://gedcomx.org/Nickname',
+        value: extracted.nickname
       }));
     }
 
