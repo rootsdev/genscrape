@@ -28,7 +28,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "type": "http://gedcomx.org/BirthName"
         }
       ],
       "sources": [
@@ -59,6 +60,9 @@
           ]
         }
       ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
       "sources": [
         {
           "description": "#1"
@@ -91,6 +95,9 @@
           ]
         }
       ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
       "facts": [
         {
           "type": "http://gedcomx.org/Birth",

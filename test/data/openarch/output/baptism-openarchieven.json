@@ -1,0 +1,168 @@
+{
+  "description": "#4",
+  "persons": [
+    {
+      "id": "elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c:1",
+      "principal": true,
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c:1"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Johannes",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Immerzeel",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    },
+    {
+      "id": "elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c:2",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c:2"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Cornelis",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Immerzeel",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    },
+    {
+      "id": "elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c:3",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c:3"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Geertruij",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "van Hassel",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c:2"
+      },
+      "person2": {
+        "resource": "#elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c:1"
+      },
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c:3"
+      },
+      "person2": {
+        "resource": "#elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c:1"
+      },
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "4",
+      "citations": [
+        {
+          "value": "DTB Dopen Johannes Immerzeel on May 29, 1707 in Leiderdorp (Netherlands) (https://www.openarchieven.nl/elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c/en : accessed 17 April 2013)"
+        }
+      ],
+      "about": "https://www.openarchieven.nl/elo:f0b964b5-2d86-b61e-66b1-fcbd25b9c47c/en",
+      "titles": [
+        {
+          "value": "DTB Dopen Johannes Immerzeel on May 29, 1707 in Leiderdorp (Netherlands)"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Open Archives"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.openarch.nl"
+      }
+    }
+  ]
+}

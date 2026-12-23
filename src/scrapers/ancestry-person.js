@@ -126,9 +126,13 @@ function process(emitter, $dom){
     }
   }
   
-  // Process the names
-  facts.getCardTitles('name').forEach(function(nameText){
-    primaryPerson.addSimpleName(nameText);
+  // Process the names. The first name is the birth name; later names are aliases.
+  facts.getCardTitles('name').forEach(function(nameText, index){
+    var name = GedcomX.Name.createFromString(nameText);
+    if(name){
+      name.setType(index === 0 ? 'http://gedcomx.org/BirthName' : 'http://gedcomx.org/AlsoKnownAs');
+      primaryPerson.addName(name);
+    }
   });
   
   // Events
@@ -295,6 +299,12 @@ function getPersonFromCard(gedx, $card){
       'genscrape': getRecordIdentifier($card.href)
     }
   }).addSimpleName(getPersonName($card));
+  var genderType = getCardGender($card);
+  if(genderType){
+    person.setGender({
+      type: genderType
+    });
+  }
   var $lifespan = $card.querySelector('.userCardSubTitle');
   if($lifespan){
     var lifespanParts = $lifespan.textContent.trim().split('–'),
@@ -330,6 +340,23 @@ function getPersonFromCard(gedx, $card){
  */
 function getPersonName(card){
   return firstChildText(card.querySelector('.userCardTitle'));
+}
+
+/**
+ * Read gender from a relative card. Ancestry marks the silhouette with
+ * iconMale / iconFemale, and uses factItemMale / factItemFemale on the card
+ * when a photo replaces the icon.
+ *
+ * @param {HTMLElement} $card
+ * @returns {String|undefined}
+ */
+function getCardGender($card){
+  if($card.querySelector('.iconMale') || $card.classList.contains('factItemMale')){
+    return 'http://gedcomx.org/Male';
+  }
+  if($card.querySelector('.iconFemale') || $card.classList.contains('factItemFemale')){
+    return 'http://gedcomx.org/Female';
+  }
 }
 
 /**

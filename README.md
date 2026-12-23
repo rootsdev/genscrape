@@ -1,5 +1,5 @@
 [![npm](https://img.shields.io/npm/v/genscrape.svg?maxAge=2592000)](https://www.npmjs.com/package/genscrape)
-[![Build Status](https://travis-ci.org/rootsdev/genscrape.svg)](https://travis-ci.org/rootsdev/genscrape)
+[![CI](https://github.com/rootsdev/genscrape/actions/workflows/ci.yml/badge.svg)](https://github.com/rootsdev/genscrape/actions/workflows/ci.yml)
 [![Coverage Status](https://coveralls.io/repos/rootsdev/genscrape/badge.svg)](https://coveralls.io/r/rootsdev/genscrape)
 
 genscrape
@@ -141,8 +141,8 @@ from the same record on the same website.
 * [findmypast.com](http://www.findmypast.com), [findmypast.co.uk](http://www.findmypast.co.uk), [findmypast.com.au](http://www.findmypast.com.au), [findmypast.ie](http://www.findmypast.ie), both historical records and tree profiles.
 * [FamilySearch.org](https://familysearch.org), both historical records and tree profiles.
 * [Genealogie Online](https://www.genealogieonline.nl)
-* [MyHeritage](https://www.myheritage.com) historical records and tree profiles
-* [Open Archives](https://www.openarch.nl)
+* [MyHeritage](https://www.myheritage.com) historical records, tree profiles, and family trees
+* [Open Archives](https://www.openarchieven.nl)
 * [WeRelate](http://www.werelate.org/)
 * [WikiTree](https://www.wikitree.com/) person profiles
 * [ABMC](https://www.abmc.gov) (American Battle Monuments Commission) profile pages

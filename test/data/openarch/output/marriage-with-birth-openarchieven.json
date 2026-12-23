@@ -1,0 +1,347 @@
+{
+  "description": "#7",
+  "persons": [
+    {
+      "id": "rzh:7a9488e8-91bf-4961-b328-bb30915b9069:1",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/rzh:7a9488e8-91bf-4961-b328-bb30915b9069:1"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Pieter Abraham",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Kropff",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "place": {
+            "original": "Leiden"
+          },
+          "date": {
+            "original": "August 30, 1791"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "id": "rzh:7a9488e8-91bf-4961-b328-bb30915b9069:3",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/rzh:7a9488e8-91bf-4961-b328-bb30915b9069:3"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Johan Nicolaas",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Kropf",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "id": "rzh:7a9488e8-91bf-4961-b328-bb30915b9069:4",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/rzh:7a9488e8-91bf-4961-b328-bb30915b9069:4"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Catharina",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "van Elsen",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "id": "rzh:7a9488e8-91bf-4961-b328-bb30915b9069:2",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/rzh:7a9488e8-91bf-4961-b328-bb30915b9069:2"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Lisabeth",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Engelhard",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "place": {
+            "original": "Leeuwarden"
+          },
+          "date": {
+            "original": "March 1, 1792"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "id": "rzh:7a9488e8-91bf-4961-b328-bb30915b9069:5",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/rzh:7a9488e8-91bf-4961-b328-bb30915b9069:5"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Hendrik",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Engelhard",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "id": "rzh:7a9488e8-91bf-4961-b328-bb30915b9069:6",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://openarch/rzh:7a9488e8-91bf-4961-b328-bb30915b9069:6"
+        ]
+      },
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Anna Catharina",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Meerhooff",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#rzh:7a9488e8-91bf-4961-b328-bb30915b9069:3"
+      },
+      "person2": {
+        "resource": "#rzh:7a9488e8-91bf-4961-b328-bb30915b9069:1"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#rzh:7a9488e8-91bf-4961-b328-bb30915b9069:4"
+      },
+      "person2": {
+        "resource": "#rzh:7a9488e8-91bf-4961-b328-bb30915b9069:1"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/Couple",
+      "person1": {
+        "resource": "#rzh:7a9488e8-91bf-4961-b328-bb30915b9069:1"
+      },
+      "person2": {
+        "resource": "#rzh:7a9488e8-91bf-4961-b328-bb30915b9069:2"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Marriage",
+          "date": {
+            "original": "1822-03-14"
+          },
+          "place": {
+            "original": "Leiden"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#rzh:7a9488e8-91bf-4961-b328-bb30915b9069:5"
+      },
+      "person2": {
+        "resource": "#rzh:7a9488e8-91bf-4961-b328-bb30915b9069:2"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#rzh:7a9488e8-91bf-4961-b328-bb30915b9069:6"
+      },
+      "person2": {
+        "resource": "#rzh:7a9488e8-91bf-4961-b328-bb30915b9069:2"
+      },
+      "sources": [
+        {
+          "description": "#7"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "7",
+      "citations": [
+        {
+          "value": "Marriage Pieter Abraham Kropff & Johan Nicolaas Kropf & Catharina van Elsen & Lisabeth Engelhard & Hendrik Engelhard & Anna Catharina Meerhooff on March 14, 1822 in Leiden, province Zuid-Holland (Netherlands) (https://www.openarchieven.nl/rzh:7a9488e8-91bf-4961-b328-bb30915b9069/en : accessed 17 April 2013)"
+        }
+      ],
+      "about": "https://www.openarchieven.nl/rzh:7a9488e8-91bf-4961-b328-bb30915b9069/en",
+      "titles": [
+        {
+          "value": "Marriage Pieter Abraham Kropff & Johan Nicolaas Kropf & Catharina van Elsen & Lisabeth Engelhard & Hendrik Engelhard & Anna Catharina Meerhooff on March 14, 1822 in Leiden, province Zuid-Holland (Netherlands)"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Open Archives"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.openarch.nl"
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "name": "Theodore Robert York",
+  "firstName": "Theodore Robert",
+  "lastName": "York",
+  "gender": "M",
+  "relatives": [
+    {
+      "id": "1000002",
+      "name": "Helen Gertrude Zierak",
+      "gender": "F",
+      "relation": "Wife"
+    },
+    {
+      "id": "1000003",
+      "name": "Theodore Yurkiewicz",
+      "gender": "M",
+      "relation": "Father"
+    },
+    {
+      "id": "1000004",
+      "name": "Margaret York",
+      "gender": "F",
+      "relation": "Mother"
+    },
+    {
+      "id": "1000005",
+      "name": "James York",
+      "gender": "M",
+      "relation": "Son"
+    }
+  ],
+  "relativeFamilies": [
+    {
+      "type": "parents",
+      "spouseIds": ["1000003", "1000004"],
+      "childrenIds": ["1000001"]
+    },
+    {
+      "type": "spouse",
+      "spouseIds": ["1000002"],
+      "childrenIds": ["1000005"]
+    }
+  ],
+  "facts": [
+    {
+      "individualId": "1000001",
+      "type": "BIRT",
+      "date": "4 May 1926",
+      "place": "<a href=\"/place\">Mitchel Field, Hempstead, New York, United States</a>"
+    },
+    {
+      "individualId": "1000001",
+      "type": "DEAT",
+      "date": "22 Feb 2009",
+      "place": "Sandy, Salt Lake, Utah, United States"
+    },
+    {
+      "individualId": "1000001",
+      "type": "OCCU",
+      "content": "Engineer"
+    },
+    {
+      "individualId": "1000002",
+      "type": "BIRT",
+      "date": "1905",
+      "place": "New York"
+    }
+  ]
+}

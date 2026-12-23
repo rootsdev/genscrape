@@ -17,7 +17,46 @@ describe('utils', function(){
       expect(utils.splitName('One')).to.deep.equal(['One']);
       expect(utils.splitName('one two three')).to.deep.equal(['one two','three']);
     });
+
+    it('treats a blank given name with a leading comma as surname only', function(){
+      expect(utils.splitName(', Smith')).to.deep.equal(['','Smith']);
+      expect(utils.splitName(',Smith')).to.deep.equal(['','Smith']);
+      expect(utils.splitName('  ,  Van Buren')).to.deep.equal(['','Van Buren']);
+    });
+
+    it('treats a trailing comma with no given name as surname only', function(){
+      expect(utils.splitName('Smith,')).to.deep.equal(['','Smith']);
+    });
+
+    it('keeps the original split for names with trailing spaces', function(){
+      expect(utils.splitName('Thomas York ')).to.deep.equal(['Thomas York', '']);
+    });
     
+  });
+
+  describe('extractNickname', function(){
+
+    it('extracts double-quoted nicknames', function(){
+      expect(utils.extractNickname('John "Jack" Smith')).to.deep.equal({
+        name: 'John Smith',
+        nickname: 'Jack'
+      });
+    });
+
+    it('extracts single-quoted nicknames', function(){
+      expect(utils.extractNickname("John 'Jack' Smith")).to.deep.equal({
+        name: 'John Smith',
+        nickname: 'Jack'
+      });
+    });
+
+    it('does not treat apostrophes inside a name as nicknames', function(){
+      expect(utils.extractNickname("Patrick O'Brien")).to.deep.equal({
+        name: "Patrick O'Brien",
+        nickname: ''
+      });
+    });
+
   });
   
   it('urlPatternToRegex', function(){
@@ -48,6 +87,10 @@ describe('utils', function(){
         }
       };
       expect(utils.getQueryParams()).to.deep.equal({});
+    });
+
+    it('url without a query string', function(){
+      expect(utils.getQueryParams('https://www.myheritage.com/family-trees/york/TREE123')).to.deep.equal({});
     });
     
     it('params', function(){
