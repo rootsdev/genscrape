@@ -1,0 +1,154 @@
+{
+  "description": "#SD-LQRG-321",
+  "persons": [
+    {
+      "id": "LQRG-321",
+      "sources": [
+        {
+          "description": "#72P4-W69"
+        },
+        {
+          "description": "#72P4-9TN"
+        },
+        {
+          "description": "#QLY4-M1C"
+        },
+        {
+          "description": "#SD-LQRG-321"
+        }
+      ],
+      "identifiers": {
+        "http://gedcomx.org/Persistent": [
+          "https://familysearch.org/ark:/61903/4:1:LQRG-321"
+        ],
+        "genscrape": [
+          "genscrape://familysearch:tree/person:LQRG-321"
+        ]
+      },
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "names": [
+        {
+          "type": "http://gedcomx.org/BirthName",
+          "nameForms": [
+            {
+              "fullText": "Raymond J Kasper",
+              "parts": [
+                {
+                  "value": "Raymond J",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Kasper",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "11 May 1922",
+            "formal": "+1922-05-11"
+          },
+          "place": {
+            "original": "Wayne, New York"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "26 December 1960",
+            "formal": "+1960-12-26"
+          },
+          "place": {
+            "original": "Iowa City, Johnson, Iowa, United States"
+          }
+        }
+      ],
+      "living": false,
+      "principal": true
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "SD-LQRG-321",
+      "resourceType": "http://gedcomx.org/Person",
+      "citations": [
+        {
+          "value": "\"Family Tree,\" database, FamilySearch, entry for Raymond J Kasper."
+        }
+      ],
+      "about": "#LQRG-321",
+      "titles": [
+        {
+          "value": "Raymond J Kasper"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    },
+    {
+      "id": "72P4-W69",
+      "titles": [
+        {
+          "value": "Raymond J Kasper, \"Iowa, Death Records, 1904-1951\""
+        }
+      ],
+      "citations": [
+        {
+          "value": "\"Iowa, Death Records, 1904-1951\", FamilySearch (https://www.familysearch.org/ark:/61903/1:1:61KF-44BL : Fri Dec 06 21:30:04 UTC 2024), Raymond J Kasper, 26 Dec 1960."
+        }
+      ],
+      "about": "https://familysearch.org/ark:/61903/1:1:61KF-44BL"
+    },
+    {
+      "id": "72P4-9TN",
+      "titles": [
+        {
+          "value": "Raymond Joseph Kasper, \"United States, Obituary Records, 2014-2023\""
+        }
+      ],
+      "citations": [
+        {
+          "value": "\"United States, Obituary Records, 2014-2023\", FamilySearch (https://www.familysearch.org/ark:/61903/1:1:61RT-TH43 : Wed Nov 13 03:58:58 UTC 2024), Raymond Joseph Kasper in entry for Mr Joseph William Joe Kasper, 7 January 2020."
+        }
+      ],
+      "about": "https://familysearch.org/ark:/61903/1:1:61RT-TH43"
+    },
+    {
+      "id": "QLY4-M1C",
+      "titles": [
+        {
+          "value": "Raymond, \"United States, GenealogyBank Obituaries, Births, and Marriages, 1980-2015\""
+        }
+      ],
+      "citations": [
+        {
+          "value": "\"United States, GenealogyBank Obituaries, Births, and Marriages, 1980-2015\", FamilySearch (https://www.familysearch.org/ark:/61903/1:1:QKK5-55GZ : Mon Jun 03 21:04:45 UTC 2024), Raymond in entry for Joseph William Kasper Or Joe, 25 Sep 2009."
+        }
+      ],
+      "about": "https://familysearch.org/ark:/61903/1:1:QKK5-55GZ"
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "FamilySearch Family Tree"
+        }
+      ],
+      "homepage": {
+        "resource": "https://familysearch.org/tree"
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "examplecen:1",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://ancestry:record/examplecen:1"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "John Smith, Jr.",
+              "parts": [
+                {
+                  "value": "John",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Smith",
+                  "type": "http://gedcomx.org/Surname"
+                },
+                {
+                  "value": "Jr.",
+                  "type": "http://gedcomx.org/Suffix"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "abt 1870"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&db=examplecen&h=1",
+      "titles": [
+        {
+          "value": "John Smith, Jr. in the Example Census, 1900"
+        }
+      ],
+      "citations": [
+        {
+          "value": "Example citation for John Smith, Jr."
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      },
+      "id": "1"
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Ancestry"
+        }
+      ],
+      "homepage": {
+        "resource": "http://www.ancestry.com"
+      }
+    }
+  ]
+}

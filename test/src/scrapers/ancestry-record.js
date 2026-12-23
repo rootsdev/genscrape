@@ -68,6 +68,16 @@ describe('ancestry-record', function(){
     'HonoluluPL-574941',
     'https://search.ancestry.com/cgi-bin/sse.dll?h=574941&db=HonoluluPL&indiv=1'
   ));
+
+  it('1915 New York State Census; years in US', setupTest(
+    '1915NYStateCensus-13275450',
+    'https://www.ancestry.com/search/collections/2703/records/13275450'
+  ));
+
+  it('detects a comma-separated name suffix', setupTest(
+    'suffix-jr',
+    'https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&db=examplecen&h=1'
+  ));
   
   it('no data', function(done){
     var url = 'https://search.ancestry.com/cgi-bin/sse.dll?nodata',

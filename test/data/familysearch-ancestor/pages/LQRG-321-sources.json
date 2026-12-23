@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "citation": "\"Iowa, Death Records, 1904-1951\", FamilySearch (https://www.familysearch.org/ark:/61903/1:1:61KF-44BL : Fri Dec 06 21:30:04 UTC 2024), Raymond J Kasper, 26 Dec 1960.",
+      "fsCollectionTitle": "Iowa, Death Records, 1904-1951",
+      "fsRecordUri": "/ark:/61903/1:2:H4L7-BW2W",
+      "id": "72P4-W69",
+      "sourceType": "FSREADONLY",
+      "title": "Raymond J Kasper, \"Iowa, Death Records, 1904-1951\"",
+      "tombstoned": false,
+      "uri": {
+        "uri": "https://familysearch.org/ark:/61903/1:1:61KF-44BL"
+      }
+    },
+    {
+      "citation": "\"United States, Obituary Records, 2014-2023\", FamilySearch (https://www.familysearch.org/ark:/61903/1:1:61RT-TH43 : Wed Nov 13 03:58:58 UTC 2024), Raymond Joseph Kasper in entry for Mr Joseph William Joe Kasper, 7 January 2020.",
+      "fsCollectionTitle": "United States, Obituary Records, 2014-2023",
+      "fsRecordUri": "/ark:/61903/1:2:H4LN-8ZQ2",
+      "id": "72P4-9TN",
+      "sourceType": "FSREADONLY",
+      "title": "Raymond Joseph Kasper, \"United States, Obituary Records, 2014-2023\"",
+      "tombstoned": false,
+      "uri": {
+        "uri": "https://familysearch.org/ark:/61903/1:1:61RT-TH43"
+      }
+    },
+    {
+      "citation": "\"United States, GenealogyBank Obituaries, Births, and Marriages, 1980-2015\", FamilySearch (https://www.familysearch.org/ark:/61903/1:1:QKK5-55GZ : Mon Jun 03 21:04:45 UTC 2024), Raymond in entry for Joseph William Kasper Or Joe, 25 Sep 2009.",
+      "fsCollectionTitle": "United States, GenealogyBank Obituaries, Births, and Marriages, 1980-2015",
+      "fsRecordUri": "/ark:/61903/1:2:Q2T3-XGN1",
+      "id": "QLY4-M1C",
+      "sourceType": "FSREADONLY",
+      "title": "Raymond, \"United States, GenealogyBank Obituaries, Births, and Marriages, 1980-2015\"",
+      "tombstoned": false,
+      "uri": {
+        "uri": "https://familysearch.org/ark:/61903/1:1:QKK5-55GZ"
+      }
+    }
+  ]
+}

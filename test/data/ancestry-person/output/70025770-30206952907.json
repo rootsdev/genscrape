@@ -166,6 +166,39 @@
       "sources": [
         {
           "description": "#1"
+        },
+        {
+          "description": "#2"
+        },
+        {
+          "description": "#3"
+        },
+        {
+          "description": "#4"
+        },
+        {
+          "description": "#5"
+        },
+        {
+          "description": "#6"
+        },
+        {
+          "description": "#7"
+        },
+        {
+          "description": "#8"
+        },
+        {
+          "description": "#9"
+        },
+        {
+          "description": "#10"
+        },
+        {
+          "description": "#11"
+        },
+        {
+          "description": "#12"
         }
       ]
     },
@@ -567,6 +600,160 @@
         "resource": "#agent"
       },
       "id": "1"
+    },
+    {
+      "titles": [
+        {
+          "value": "1920 United States Federal Census"
+        }
+      ],
+      "citations": [
+        {
+          "value": "1920 United States Federal Census"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=6061&h=19211520&ssrc=pt&tid=70025770&pid=30206952907&usePUB=true",
+      "id": "2"
+    },
+    {
+      "titles": [
+        {
+          "value": "1930 United States Federal Census"
+        }
+      ],
+      "citations": [
+        {
+          "value": "1930 United States Federal Census"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=6224&h=41451112&ssrc=pt&tid=70025770&pid=30206952907&usePUB=true",
+      "id": "3"
+    },
+    {
+      "titles": [
+        {
+          "value": "1940 United States Federal Census"
+        }
+      ],
+      "citations": [
+        {
+          "value": "1940 United States Federal Census"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=2442&h=10094901&ssrc=pt&tid=70025770&pid=30206952907&usePUB=true",
+      "id": "4"
+    },
+    {
+      "titles": [
+        {
+          "value": "Ancestry Family Trees"
+        }
+      ],
+      "citations": [
+        {
+          "value": "Ancestry Family Trees"
+        }
+      ],
+      "about": "https://www.ancestry.com/family-tree/pt/PersonMatch.aspx?tid=70025770&pid=30206952907",
+      "id": "5"
+    },
+    {
+      "titles": [
+        {
+          "value": "New York, Abstracts of World War I Military Service, 1917-1919"
+        }
+      ],
+      "citations": [
+        {
+          "value": "New York, Abstracts of World War I Military Service, 1917-1919"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=3030&h=126698&ssrc=pt&tid=70025770&pid=30206952907&usePUB=true",
+      "id": "6"
+    },
+    {
+      "titles": [
+        {
+          "value": "New York, County Marriages, 1847-1849; 1907-1936"
+        }
+      ],
+      "citations": [
+        {
+          "value": "New York, County Marriages, 1847-1849; 1907-1936"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=61377&h=177372&ssrc=pt&tid=70025770&pid=30206952907&usePUB=true",
+      "id": "7"
+    },
+    {
+      "titles": [
+        {
+          "value": "New York, Passenger Lists, 1820-1957"
+        }
+      ],
+      "citations": [
+        {
+          "value": "New York, Passenger Lists, 1820-1957"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=7488&h=4041816907&ssrc=pt&tid=70025770&pid=30206952907&usePUB=true",
+      "id": "8"
+    },
+    {
+      "titles": [
+        {
+          "value": "New York, State Census, 1905"
+        }
+      ],
+      "citations": [
+        {
+          "value": "New York, State Census, 1905"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=7364&h=2214869&ssrc=pt&tid=70025770&pid=30206952907&usePUB=true",
+      "id": "9"
+    },
+    {
+      "titles": [
+        {
+          "value": "Rhode Island, State Censuses, 1865-1935"
+        }
+      ],
+      "citations": [
+        {
+          "value": "Rhode Island, State Censuses, 1865-1935"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=4721&h=1862089&ssrc=pt&tid=70025770&pid=30206952907&usePUB=true",
+      "id": "10"
+    },
+    {
+      "titles": [
+        {
+          "value": "U.S. City Directories, 1821-1989"
+        }
+      ],
+      "citations": [
+        {
+          "value": "U.S. City Directories, 1821-1989"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=2469&h=963252156&ssrc=pt&tid=70025770&pid=30206952907&usePUB=true",
+      "id": "11"
+    },
+    {
+      "titles": [
+        {
+          "value": "U.S., Social Security Applications and Claims Index, 1936-2007"
+        }
+      ],
+      "citations": [
+        {
+          "value": "U.S., Social Security Applications and Claims Index, 1936-2007"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=60901&h=623157051&ssrc=pt&tid=70025770&pid=30206952907&usePUB=true",
+      "id": "12"
     }
   ],
   "agents": [

@@ -63,6 +63,33 @@ describe('familysearch ancestor', function(){
     });
   });
   
+  it('attaches sources from the tree sources endpoint', function(done){
+    nock('https://www.familysearch.org')
+      .defaultReplyHeaders({
+        'content-type': 'application/json'
+      })
+      .get('/platform/tree/persons/LQRG-321?relatives')
+      .replyWithFile(200, pagesDir + '/LQRG-321.json');
+
+    nock('https://www.familysearch.org')
+      .defaultReplyHeaders({
+        'content-type': 'application/json'
+      })
+      .get('/service/tree/links/sources/72P4-W69,72P4-9TN,QLY4-M1C?readExternalData=true')
+      .replyWithFile(200, pagesDir + '/LQRG-321-sources.json');
+
+    helpers.mockWindow('https://www.familysearch.org/en/tree/person/sources/LQRG-321', function(){
+      genscrape()
+        .on('data', function(data){
+          done(helpers.compareOrRecordOutput(data, outputDir + '/LQRG-321.json'));
+        })
+        .on('error', done)
+        .on('noData', function(){
+          done(new Error('expected source data'));
+        });
+    });
+  });
+
   it('bad http response', function(done){
     nock('https://api.familysearch.org')
       .defaultReplyHeaders({
@@ -93,4 +120,13 @@ function nockSetup(personId){
     })
     .get('/platform/tree/persons/' + personId + '?relatives')
     .replyWithFile(200, pagesDir + '/' + personId + '.json');
+
+  // Existing fixtures have no attached source ids, so the scraper falls back
+  // to the platform sources endpoint. Keep those tests offline with an empty list.
+  nock('https://www.familysearch.org')
+    .defaultReplyHeaders({
+      'content-type': 'application/json'
+    })
+    .get('/platform/tree/persons/' + personId + '/sources')
+    .reply(200, { sources: [] });
 }

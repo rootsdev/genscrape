@@ -1,0 +1,88 @@
+{
+  "description": "#SD-LQRG-321",
+  "persons": [
+    {
+      "id": "LQRG-321",
+      "identifiers": {
+        "http://gedcomx.org/Persistent": [
+          "https://familysearch.org/ark:/61903/4:1:LQRG-321"
+        ]
+      },
+      "living": false,
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "names": [
+        {
+          "type": "http://gedcomx.org/BirthName",
+          "nameForms": [
+            {
+              "fullText": "Raymond J Kasper",
+              "parts": [
+                {
+                  "type": "http://gedcomx.org/Given",
+                  "value": "Raymond J"
+                },
+                {
+                  "type": "http://gedcomx.org/Surname",
+                  "value": "Kasper"
+                }
+              ]
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "11 May 1922",
+            "formal": "+1922-05-11"
+          },
+          "place": {
+            "original": "Wayne, New York"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "26 December 1960",
+            "formal": "+1960-12-26"
+          },
+          "place": {
+            "original": "Iowa City, Johnson, Iowa, United States"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#72P4-W69"
+        },
+        {
+          "description": "#72P4-9TN"
+        },
+        {
+          "description": "#QLY4-M1C"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "SD-LQRG-321",
+      "about": "#LQRG-321",
+      "titles": [
+        {
+          "value": "Raymond J Kasper"
+        }
+      ],
+      "citations": [
+        {
+          "value": "\"Family Tree,\" database, FamilySearch, entry for Raymond J Kasper."
+        }
+      ],
+      "resourceType": "http://gedcomx.org/Person"
+    }
+  ]
+}

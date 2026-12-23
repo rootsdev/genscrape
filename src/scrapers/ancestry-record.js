@@ -8,7 +8,10 @@ var urls = [
   utils.urlPatternToRegex('https://search.ancestry.(ca|co.uk|com|com.au)/cgi-bin/sse.dll*'),
   utils.urlPatternToRegex('https://search.ancestryinstitution.(ca|co.uk|com|com.au)/cgi-bin/sse.dll*'),
   utils.urlPatternToRegex('https://search.ancestrylibrary.(ca|com|com.au)/cgi-bin/sse.dll*'),
-  utils.urlPatternToRegex('https://www.ancestry.com/discoveryui-content/view/*')
+  utils.urlPatternToRegex('https://www.ancestry.com/discoveryui-content/view/*'),
+  utils.urlPatternToRegex('https://www.ancestry.(ca|co.uk|com|com.au)/search/collections/*/records/*'),
+  utils.urlPatternToRegex('https://www.ancestryinstitution.(ca|co.uk|com|com.au)/search/collections/*/records/*'),
+  utils.urlPatternToRegex('https://www.ancestrylibrary.(ca|com|com.au)/search/collections/*/records/*')
 ];
 
 var eventsConfig = [
@@ -63,12 +66,7 @@ function setup(emitter) {
   var dataTable, householdTable;
   
   // Parse the record table
-  dataTable = new HorizontalTable(document.getElementById('recordData'), {
-    rowSelector: '.tableHorizontal > tbody > tr',
-    labelMapper: function(label){
-      return label.toLowerCase().replace(/:$/,'');
-    } 
-  });
+  dataTable = parseRecordTable();
   
   // Emit `noData` event if we have no data
   if(!dataTable.hasData()) {
@@ -78,20 +76,7 @@ function setup(emitter) {
   }
   
   // Parse the household table, it if exists
-  if(dataTable.hasLabel('household members')){
-    householdTable = new VerticalTable(dataTable.getValue('household members'), {
-      labelMapper: function(label){
-        return label.toLowerCase();
-      },
-      valueMapper: function(cell){
-        var a = cell.querySelector('a');
-        return {
-          text: cell.textContent.trim(),
-          href: a ? a.href : ''
-        };
-      }
-    });
-  }
+  householdTable = parseHouseholdTable(dataTable);
   
   //
   // Process the data
@@ -113,7 +98,7 @@ function setup(emitter) {
   
   // Name
   dataTable.getText('name').trim().split(/\[|\]/g).forEach(function(name){
-    primaryPerson.addSimpleName(name.trim());
+    addAncestryName(primaryPerson, name.trim());
   });
   
   // Split names
@@ -182,6 +167,26 @@ function setup(emitter) {
       }
     });
   });
+
+  // Modern census pages list "Residence Place" instead of "Home in YYYY"
+  if(dataTable.hasLabel('residence place') && !dataTable.hasMatch(/^(home|residence) in \d{4}$/)){
+    var residenceFact = {
+      type: 'http://gedcomx.org/Residence',
+      place: {
+        original: dataTable.getText('residence place')
+      }
+    };
+    if(recordYear){
+      residenceFact.date = {
+        original: String(recordYear),
+        formal: '+' + recordYear
+      };
+    }
+    primaryPerson.addFact(residenceFact);
+  }
+
+  // "Number of Years in US" implies an approximate arrival year
+  addYearsInUsFact(primaryPerson, dataTable, recordYear);
   
   // Simple Facts
   factsConfig.forEach(function(config){
@@ -243,7 +248,7 @@ function setup(emitter) {
     });
     
     if(dataTable.hasMatch(/^spouse('s)?( name)?$/)){
-      spouse.addSimpleName(dataTable.getMatchText(/^spouse('s)?( name)?$/).trim());
+      addAncestryName(spouse, dataTable.getMatchText(/^spouse('s)?( name)?$/).trim());
     }
     
     if(dataTable.hasLabel('spouse gender')){
@@ -308,17 +313,24 @@ function setup(emitter) {
         
         // Check to see if we've already added this person. Parents are often
         // explicitly listed in the data table which we process above.
-        var name = GedcomX.Name.createFromString(rowData.name.text),
+        var name = createAncestryName(rowData.name.text),
             existingPerson = gedx.findPersonByName(name),
-            personId = getRecordId(rowData.name.href),
+            personId = rowData.name.href ? getRecordId(rowData.name.href) : gedx.generateId(),
             identifiers = {
-              'genscrape': getRecordIdentifier(rowData.name.href)
+              'genscrape': rowData.name.href ? getRecordIdentifier(rowData.name.href) : undefined
             };
+        if(!identifiers.genscrape){
+          delete identifiers.genscrape;
+        }
         
-        // Update an existing person's IDs
+        // Update an existing person's IDs when the household row links to a
+        // record. Modern census pages leave the current person unlinked, so
+        // keep the record ID already taken from the page URL.
         if(existingPerson) {
-          gedx.updatePersonsID(existingPerson.id, personId);
-          existingPerson.setIdentifiers(identifiers);
+          if(rowData.name.href){
+            gedx.updatePersonsID(existingPerson.id, personId);
+            existingPerson.setIdentifiers(identifiers);
+          }
         } 
         
         // Create a new person
@@ -327,7 +339,7 @@ function setup(emitter) {
             id: personId,
             identifiers: identifiers
           });
-          householdPerson.addSimpleName(rowData.name.text);
+          addAncestryName(householdPerson, rowData.name.text);
           gedx.addPerson(householdPerson);
           existingPerson = householdPerson;
         }
@@ -424,7 +436,11 @@ function getSourceDescription(){
  * @returns {Citation}
  */
 function getCitation(){
-  return {value: document.querySelector('.sourceText').textContent.replace(/\s/g,' ').trim()};
+  var sourceText = document.querySelector('.sourceText');
+  if(sourceText){
+    return {value: sourceText.textContent.replace(/\s/g,' ').trim()};
+  }
+  return {value: getTitle()};
 }
 
 /**
@@ -437,7 +453,11 @@ function getCitation(){
 function getRecordYear(){
   var title = getTitle();
   var matches = title.match(/\d{4}/g);
-  if(matches.length === 1){
+  if(matches && matches.length === 1){
+    return parseInt(matches[0], 10);
+  }
+  matches = (document.title || '').match(/\d{4}/g);
+  if(matches && matches.length === 1){
     return parseInt(matches[0], 10);
   }
 }
@@ -448,7 +468,16 @@ function getRecordYear(){
  * @returns {String}
  */
 function getTitle(){
-  return document.querySelector('h1').textContent.replace(/\s/g,' ').trim() || document.title.trim();
+  var heading = document.querySelector('h1.pageTitle, h1.title, h1'),
+      text = heading ? heading.textContent.replace(/\s/g,' ').trim() : '',
+      collection = document.querySelector('.collectionTitle, .pageDescriptionMain a');
+
+  // Modern record pages put only the person's name in the heading.
+  if(text && collection && text.toLowerCase().indexOf('in the') === -1){
+    text = text + ' in the ' + collection.textContent.replace(/\s/g,' ').trim();
+  }
+
+  return text || document.title.trim();
 }
 
 /**
@@ -493,6 +522,14 @@ function eventType(type){
  * @return {String}
  */
 function getRecordId(url) {
+  var collectionsMatch;
+  if(!url){
+    return '';
+  }
+  collectionsMatch = url.match(/\/search\/collections\/([^\/\?\#]+)\/records\/([^\/\?\#]+)/);
+  if(collectionsMatch){
+    return collectionsMatch[1] + ':' + collectionsMatch[2];
+  }
   if (url.indexOf('discoveryui-content') !== -1) {
     return url.split('/').pop().split(':')[0];
   } else {
@@ -509,4 +546,151 @@ function getRecordId(url) {
  */
 function getRecordIdentifier(url) {
   return 'genscrape://ancestry:record/' + getRecordId(url);
+}
+
+/**
+ * Parse the record facts from a legacy table or a modern definition list.
+ *
+ * @returns {HorizontalTable}
+ */
+function parseRecordTable(){
+  var recordData = document.getElementById('recordData') || document.getElementById('recordFieldsContainer') || document.body,
+      dataTable = new HorizontalTable(recordData, {
+        rowSelector: '.tableHorizontal > tbody > tr',
+        labelMapper: function(label){
+          return label.toLowerCase().replace(/:$/,'');
+        }
+      });
+
+  if(!dataTable.hasData()){
+    dataTable = new HorizontalTable(tableFromDefinitionList(recordData), {
+      labelMapper: function(label){
+        return label.toLowerCase().replace(/:$/,'');
+      }
+    });
+  }
+
+  return dataTable;
+}
+
+function tableFromDefinitionList(root){
+  var dl = root && root.querySelector ? root.querySelector('dl') : null,
+      table, children, i, label, value, tr, th, td;
+
+  if(!dl){
+    return null;
+  }
+
+  table = document.createElement('table');
+  children = dl.children;
+  for(i = 0; i < children.length; i++){
+    if(children[i].tagName === 'DT'){
+      label = children[i].textContent;
+      value = '';
+      if(children[i+1] && children[i+1].tagName === 'DD'){
+        value = children[i+1];
+        i++;
+      }
+      tr = document.createElement('tr');
+      th = document.createElement('th');
+      td = document.createElement('td');
+      th.textContent = label;
+      if(value && value.cloneNode){
+        td.appendChild(value.cloneNode(true));
+      } else {
+        td.textContent = value || '';
+      }
+      tr.appendChild(th);
+      tr.appendChild(td);
+      table.appendChild(tr);
+    }
+  }
+  return table;
+}
+
+function parseHouseholdTable(dataTable){
+  var table, tables, i, headerText;
+
+  if(dataTable.hasLabel('household members')){
+    table = dataTable.getValue('household members');
+  } else {
+    tables = document.querySelectorAll('table');
+    for(i = 0; i < tables.length; i++){
+      headerText = (tables[i].textContent || '').toLowerCase();
+      if(headerText.indexOf('household members') !== -1){
+        table = tables[i];
+        break;
+      }
+    }
+  }
+
+  if(!table){
+    return;
+  }
+
+  return new VerticalTable(table, {
+    labelMapper: function(label){
+      label = label.toLowerCase();
+      // Modern household tables label the name column "Household Members (Name)"
+      if(label.indexOf('household members') === 0){
+        return 'name';
+      }
+      return label;
+    },
+    valueMapper: function(cell){
+      var a = cell.querySelector('a');
+      return {
+        text: cell.textContent.trim(),
+        href: a ? a.href : ''
+      };
+    }
+  });
+}
+
+function addYearsInUsFact(person, dataTable, recordYear){
+  var yearsText = dataTable.getMatchText(/^number of years in (the )?us$/),
+      years = parseInt(yearsText, 10),
+      arrivalYear;
+
+  if(!yearsText || isNaN(years) || !recordYear){
+    return;
+  }
+
+  arrivalYear = recordYear - years;
+  if(arrivalYear <= 0){
+    return;
+  }
+
+  person.addFact({
+    type: 'http://gedcomx.org/Immigration',
+    date: {
+      original: 'about ' + arrivalYear,
+      formal: 'A+' + arrivalYear
+    }
+  });
+}
+
+function addAncestryName(person, nameText){
+  var name = createAncestryName(nameText);
+  if(name){
+    person.addName(name);
+  }
+}
+
+function createAncestryName(nameText){
+  var extracted, name, form;
+  if(!nameText){
+    return;
+  }
+  extracted = utils.extractNameSuffix(nameText);
+  name = GedcomX.Name.createFromString(extracted.suffix ? extracted.name : nameText);
+  if(name && extracted.suffix){
+    form = name.getNameForms()[0];
+    form.setFullText(nameText);
+    form.addPart({
+      type: 'http://gedcomx.org/Suffix',
+      value: extracted.suffix
+    });
+  }
+  return name;
 }

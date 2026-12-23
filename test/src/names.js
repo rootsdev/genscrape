@@ -28,4 +28,11 @@ describe('Name.createFromString', function(){
     expect(form.getPart('http://gedcomx.org/Surname')).to.equal(undefined);
   });
 
+  it('does not change createFromString suffix handling used by other scrapers', function(){
+    var name = GedcomX.Name.createFromString('Sammy Davis, Jr.'),
+        form = name.getNameForms()[0];
+    expect(form.getPart('http://gedcomx.org/Given').getValue()).to.equal('Sammy Davis,');
+    expect(form.getPart('http://gedcomx.org/Surname').getValue()).to.equal('Jr.');
+  });
+
 });

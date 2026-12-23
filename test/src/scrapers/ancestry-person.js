@@ -23,6 +23,8 @@ describe('ancestry person', function(){
   it('missing parents', setupTest('70025770', '30206952959'));
   
   it('child of unknown spouse; marriage event not associated with a spouse', setupTest('75549', '110053435746'));
+
+  it('attached sources from PersonSources', setupTest('123456', '987654321'));
   
   it('multiple spouses');
   

@@ -91,6 +91,27 @@
       "sources": [
         {
           "description": "#1"
+        },
+        {
+          "description": "#2"
+        },
+        {
+          "description": "#3"
+        },
+        {
+          "description": "#4"
+        },
+        {
+          "description": "#5"
+        },
+        {
+          "description": "#6"
+        },
+        {
+          "description": "#7"
+        },
+        {
+          "description": "#8"
         }
       ]
     },
@@ -1080,6 +1101,104 @@
         "resource": "#agent"
       },
       "id": "1"
+    },
+    {
+      "titles": [
+        {
+          "value": "1790 United States Federal Census"
+        }
+      ],
+      "citations": [
+        {
+          "value": "1790 United States Federal Census"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=5058&h=190933&ssrc=pt&tid=75549&pid=110053435746&usePUB=true",
+      "id": "2"
+    },
+    {
+      "titles": [
+        {
+          "value": "1790 United States Federal Census"
+        }
+      ],
+      "citations": [
+        {
+          "value": "1790 United States Federal Census"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=5058&h=190934&ssrc=pt&tid=75549&pid=110053435746&usePUB=true",
+      "id": "3"
+    },
+    {
+      "titles": [
+        {
+          "value": "Ancestry Family Trees"
+        }
+      ],
+      "citations": [
+        {
+          "value": "Ancestry Family Trees"
+        }
+      ],
+      "about": "https://www.ancestry.com/family-tree/pt/PersonMatch.aspx?tid=75549&pid=110053435746",
+      "id": "4"
+    },
+    {
+      "titles": [
+        {
+          "value": "North Carolina Census, 1790-1890"
+        }
+      ],
+      "citations": [
+        {
+          "value": "North Carolina Census, 1790-1890"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=3566&h=17159445&ssrc=pt&tid=75549&pid=110053435746&usePUB=true",
+      "id": "5"
+    },
+    {
+      "titles": [
+        {
+          "value": "North Carolina, Wills and Probate Records, 1665-1998"
+        }
+      ],
+      "citations": [
+        {
+          "value": "North Carolina, Wills and Probate Records, 1665-1998"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=9061&h=1223592&ssrc=pt&tid=75549&pid=110053435746&usePUB=true",
+      "id": "6"
+    },
+    {
+      "titles": [
+        {
+          "value": "North Carolina, Wills and Probate Records, 1665-1998"
+        }
+      ],
+      "citations": [
+        {
+          "value": "North Carolina, Wills and Probate Records, 1665-1998"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=9061&h=1223600&ssrc=pt&tid=75549&pid=110053435746&usePUB=true",
+      "id": "7"
+    },
+    {
+      "titles": [
+        {
+          "value": "South Carolina Marriages, 1641-1965"
+        }
+      ],
+      "citations": [
+        {
+          "value": "South Carolina Marriages, 1641-1965"
+        }
+      ],
+      "about": "https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=7840&h=195563&ssrc=pt&tid=75549&pid=110053435746&usePUB=true",
+      "id": "8"
     }
   ],
   "agents": [

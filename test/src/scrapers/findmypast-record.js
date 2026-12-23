@@ -76,5 +76,10 @@ describe('findmypast-record', function(){
     'ny-arrivals',
     'http://search.findmypast.com/record?id=us%2fpass%2fny%2fei%2f16551289'
   ));
+
+  it('modern transcript: England & Wales Deaths 1837', setupTest(
+    'england-wales-deaths-1837',
+    'https://www.findmypast.com/transcript?id=BMD%2FD%2F1837%2F4%2FCT%2F001403%2F009&tab=this'
+  ));
   
 });

@@ -5,7 +5,8 @@ var debug = require('debug')('genscrape:scrapers:findmypast-record'),
     VerticalTable = require('../lib/VerticalTable');
 
 var urls = [
-  /^http:\/\/search\.findmypast\.(co\.uk|com|ie|com\.au)\/record/
+  /^https?:\/\/search\.findmypast\.(co\.uk|com|ie|com\.au)\/record/,
+  /^https?:\/\/(www\.)?findmypast\.(co\.uk|com|ie|com\.au)\/transcript/
 ];
 
 var simpleFacts = [
@@ -33,9 +34,9 @@ module.exports = function(register){
 
 function run(emitter) {
   
-  var transcriptionDisplayTable = document.getElementById('transcriptionDisplayTable');
+  var transcription = getTranscriptionTable();
   
-  if(!transcriptionDisplayTable) {
+  if(!transcription) {
     debug('no data table');
     emitter.emit('noData');
     return;
@@ -49,11 +50,12 @@ function run(emitter) {
           'genscrape': getRecordIdentifier(document.location.href)
         }
       }),
-      dataFields = new HorizontalTable(transcriptionDisplayTable, {
+      dataFields = new HorizontalTable(transcription.table, {
         labelMapper: function(label){
-          return label.toLowerCase();
+          return normalizeLabel(label);
         }
       });
+  dataFields.modern = transcription.modern;
       
   gedx.addPerson(primaryPerson);
   
@@ -360,7 +362,7 @@ function getBirthDate(data){
   var year = data.getText('birth year'),
       month = data.getText('birth month'),
       day = data.getText('birth day');
-  return processDate(year, month, day);
+  return withQuarter(processDate(year, month, day), data, 'birth quarter');
 }
 
 function getBirthPlace(data){
@@ -395,7 +397,7 @@ function getDeathDate(data){
   var year = data.getText('death year'),
       month = data.getText('death month'),
       day = data.getText('death day');
-  return processDate(year, month, day);
+  return withQuarter(processDate(year, month, day), data, 'death quarter');
 }
 
 function getDeathPlace(data){
@@ -403,7 +405,7 @@ function getDeathPlace(data){
   if(simple){
     return simple;
   }
-  if(data.getText('subcategory') === 'Deaths & burials'){
+  if(isDeathRecord(data)){
     return getPlace(data);
   }
 }
@@ -420,7 +422,7 @@ function getMarriageDate(data){
   var year = data.getText('marriage year'),
       month = data.getText('marriage month'),
       day = data.getText('marriage day');
-  return processDate(year, month, day);
+  return withQuarter(processDate(year, month, day), data, 'marriage quarter');
 }
 
 function getMarriagePlace(data){
@@ -620,7 +622,117 @@ function processName(name){
  * @return {String}
  */
 function getRecordId(url){
-  return decodeURIComponent(utils.getQueryParams(url).id).replace(/\//g, ':');
+  var id = utils.getQueryParams(url).id;
+  if(!id){
+    return '';
+  }
+  return decodeURIComponent(id).replace(/\//g, ':');
+}
+
+/**
+ * Locate the transcript table on legacy record pages or modern transcript pages.
+ *
+ * @returns {{table: HTMLElement, modern: Boolean}|undefined}
+ */
+function getTranscriptionTable(){
+  var legacy = document.getElementById('transcriptionDisplayTable');
+  if(legacy){
+    return { table: legacy, modern: false };
+  }
+
+  var modern = findModernTranscriptTable();
+  if(modern){
+    return { table: normalizeModernTable(modern), modern: true };
+  }
+}
+
+function findModernTranscriptTable(){
+  var body = document.querySelector('[data-testid="transcript-record-table"]'),
+      heading = document.querySelector('[data-testid="transcript-table-heading"]'),
+      tables, i, table;
+
+  if(body){
+    return body.closest ? (body.closest('table') || body) : body;
+  }
+  if(heading && heading.closest){
+    table = heading.closest('table');
+    if(table){
+      return table;
+    }
+  }
+
+  tables = document.querySelectorAll('table');
+  for(i = 0; i < tables.length; i++){
+    table = tables[i];
+    if(table.querySelector('[data-testid="transcript-dangerously-injected-row-value"]') ||
+        /StyledZoneCard|transcript/i.test(table.className || '')){
+      return table;
+    }
+  }
+}
+
+/**
+ * Convert a modern Findmypast transcript table into a simple two-column table
+ * that HorizontalTable can read. Heading rows and blank labels are skipped.
+ *
+ * @param {HTMLElement} source
+ * @returns {HTMLElement}
+ */
+function normalizeModernTable(source){
+  var table = document.createElement('table'),
+      rows = source.querySelectorAll('tr'),
+      i, row, cells, label, value, tr, th, td;
+
+  for(i = 0; i < rows.length; i++){
+    row = rows[i];
+    cells = row.querySelectorAll('th, td');
+    if(cells.length < 2){
+      continue;
+    }
+    label = normalizeLabel(cells[0].textContent);
+    value = (cells[1].textContent || '').replace(/\u00a0/g, ' ').trim();
+    if(!label){
+      continue;
+    }
+    tr = document.createElement('tr');
+    th = document.createElement('th');
+    td = document.createElement('td');
+    th.textContent = label;
+    td.textContent = value;
+    tr.appendChild(th);
+    tr.appendChild(td);
+    table.appendChild(tr);
+  }
+
+  return table;
+}
+
+function normalizeLabel(label){
+  return String(label || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+function isDeathRecord(data){
+  var subcategory = (data.getText('subcategory') || '').toLowerCase();
+  return subcategory === 'deaths & burials' ||
+    subcategory.indexOf('death') !== -1 ||
+    !!data.getText('death year');
+}
+
+/**
+ * Append a quarter to a year-only date on modern transcript pages.
+ * Legacy fixtures already include quarter fields but historically emitted
+ * only the year, so this stays limited to the modern layout.
+ */
+function withQuarter(date, data, label){
+  var quarter;
+  if(!data.modern || !date){
+    return date;
+  }
+  quarter = data.getText(label);
+  if(quarter && quarter !== '-' && date.indexOf('quarter') === -1){
+    return date + ', quarter ' + quarter;
+  }
+  return date;
 }
 
 /**
