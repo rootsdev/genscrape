@@ -1,0 +1,98 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "asa",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://familytreenow/asa"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "John E Smith",
+              "parts": [
+                {
+                  "value": "John E",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Smith",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "abt 1909"
+          },
+          "place": {
+            "original": "New York"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Census",
+          "date": {
+            "original": "1940"
+          },
+          "place": {
+            "original": "Bethlehem Town, Albany County, New York"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/MaritalStatus",
+          "value": "Married"
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "SOURCE: familytreenow.com. US Census Records [online]. Original Data: United States of America, Bureau of the Census. Household ID: 331, Batch Name: m-t0627-02456, Line Number: 39. FamilyTreeNow (https://www.familytreenow.com/search/census/results?first=John&last=Smith&rid=asa : accessed 17 April 2013)."
+        }
+      ],
+      "about": "https://www.familytreenow.com/search/census/results?first=John&last=Smith&rid=asa",
+      "titles": [
+        {
+          "value": "John E Smith, born abt 1909 - Ny - 1940 United States Census"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "FamilyTreeNow"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.familytreenow.com"
+      }
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Gerrit Jansen",
+              "parts": [
+                {
+                  "value": "Gerrit",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Jansen",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "id": "753681ac-fa1e-b0fd-f46b-3487b2d39f4a:groom-father",
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Jantje Buistra",
+              "parts": [
+                {
+                  "value": "Jantje",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Buistra",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "id": "753681ac-fa1e-b0fd-f46b-3487b2d39f4a:groom-mother",
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Jan Jansen",
+              "parts": [
+                {
+                  "value": "Jan",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Jansen",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Occupation",
+          "value": "blikslager"
+        },
+        {
+          "type": "http://gedcomx.org/Birth",
+          "place": {
+            "original": "Leeuwarden"
+          }
+        }
+      ],
+      "id": "753681ac-fa1e-b0fd-f46b-3487b2d39f4a:groom",
+      "principal": true,
+      "identifiers": {
+        "genscrape": [
+          "genscrape://allefriezen/753681ac-fa1e-b0fd-f46b-3487b2d39f4a"
+        ]
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Anna Margaretha van der Meulen",
+              "parts": [
+                {
+                  "value": "Anna Margaretha van der",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Meulen",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "place": {
+            "original": "Leeuwarden"
+          }
+        }
+      ],
+      "id": "753681ac-fa1e-b0fd-f46b-3487b2d39f4a:bride",
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Willem van der Meulen",
+              "parts": [
+                {
+                  "value": "Willem van der",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Meulen",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "id": "753681ac-fa1e-b0fd-f46b-3487b2d39f4a:bride-father",
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Eke van der Kam",
+              "parts": [
+                {
+                  "value": "Eke van der",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Kam",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "id": "753681ac-fa1e-b0fd-f46b-3487b2d39f4a:bride-mother",
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#753681ac-fa1e-b0fd-f46b-3487b2d39f4a:groom-father"
+      },
+      "person2": {
+        "resource": "#753681ac-fa1e-b0fd-f46b-3487b2d39f4a:groom"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#753681ac-fa1e-b0fd-f46b-3487b2d39f4a:groom-mother"
+      },
+      "person2": {
+        "resource": "#753681ac-fa1e-b0fd-f46b-3487b2d39f4a:groom"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#753681ac-fa1e-b0fd-f46b-3487b2d39f4a:bride-father"
+      },
+      "person2": {
+        "resource": "#753681ac-fa1e-b0fd-f46b-3487b2d39f4a:bride"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#753681ac-fa1e-b0fd-f46b-3487b2d39f4a:bride-mother"
+      },
+      "person2": {
+        "resource": "#753681ac-fa1e-b0fd-f46b-3487b2d39f4a:bride"
+      },
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/Couple",
+      "person1": {
+        "resource": "#753681ac-fa1e-b0fd-f46b-3487b2d39f4a:groom"
+      },
+      "person2": {
+        "resource": "#753681ac-fa1e-b0fd-f46b-3487b2d39f4a:bride"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Marriage",
+          "date": {
+            "original": "04-11-1860"
+          },
+          "place": {
+            "original": "Leeuwarden"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "Huwelijksregister 1860, BS Huwelijk akte, 04-11-1860, Leeuwarden, Huwelijksregister 1860 Gemeente: Leeuwarden Periode: 1860, AlleFriezen (https://allefriezen.nl/zoeken/deeds/753681ac-fa1e-b0fd-f46b-3487b2d39f4a?person=b2234151-3110-599b-4574-cfb255a23f1b : accessed 17 April 2013)."
+        }
+      ],
+      "about": "https://allefriezen.nl/zoeken/deeds/753681ac-fa1e-b0fd-f46b-3487b2d39f4a?person=b2234151-3110-599b-4574-cfb255a23f1b",
+      "titles": [
+        {
+          "value": "Huwelijksregister 1860"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "nl",
+          "value": "AlleFriezen"
+        }
+      ],
+      "homepage": {
+        "resource": "https://allefriezen.nl"
+      }
+    }
+  ]
+}
