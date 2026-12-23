@@ -26,6 +26,7 @@ var SITE_NAMES = {
   'geneanet': 'Geneanet',
   'geni': 'Geni',
   'irishgenealogy': 'IrishGenealogy.ie',
+  'jewishgen': 'JewishGen',
   'legacy': 'Legacy.com',
   'myheritage-person': 'MyHeritage tree profiles',
   'myheritage-record': 'MyHeritage historical records',

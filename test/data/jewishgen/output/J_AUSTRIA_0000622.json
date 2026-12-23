@@ -1,0 +1,86 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "J_AUSTRIA_0000622",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://jewishgen/J_AUSTRIA_0000622"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Berta",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "GOLDSTEIN",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ],
+              "fullText": "Berta GOLDSTEIN"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "10-Apr-1914"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Burial",
+          "value": "Section: Flo Group: 3 Row: 8 Grave: 8",
+          "place": {
+            "original": "Friedhof Floridsdorf, Vienna, Austria"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "\"JewishGen Online Worldwide Burial Registry - Austria\", database, JewishGen (https://www.jewishgen.org/search/jowbr-record.php?rec=J_AUSTRIA_0000622 : accessed 17 April 2013), entry for Berta GOLDSTEIN, Friedhof Floridsdorf, Vienna, Austria."
+        }
+      ],
+      "about": "https://www.jewishgen.org/search/jowbr-record.php?rec=J_AUSTRIA_0000622",
+      "titles": [
+        {
+          "value": "Berta GOLDSTEIN - JewishGen Online Worldwide Burial Registry - Austria"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "JewishGen"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.jewishgen.org/"
+      }
+    }
+  ]
+}

@@ -186,6 +186,7 @@ from the same record on the same website.
 * [AlleGroningers](https://www.allegroningers.nl) civil registration deeds
 * [Australian Cemeteries Index](https://austcemindex.com) inscription pages
 * [FamilyTreeNow](https://www.familytreenow.com) census and vital record details
+* [JewishGen](https://www.jewishgen.org/) Online Worldwide Burial Registry record pages
 
 Other sites are handled by the generic extractor described above.
 

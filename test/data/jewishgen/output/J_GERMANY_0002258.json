@@ -1,0 +1,255 @@
+{
+  "description": "#4",
+  "persons": [
+    {
+      "id": "J_GERMANY_0002258",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://jewishgen/J_GERMANY_0002258"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Rachel HIRSCH",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "WOLFF",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ],
+              "fullText": "Rachel HIRSCH WOLFF"
+            }
+          ]
+        },
+        {
+          "type": "http://gedcomx.org/AlsoKnownAs",
+          "nameForms": [
+            {
+              "fullText": "Reinche"
+            }
+          ]
+        },
+        {
+          "type": "http://gedcomx.org/AlsoKnownAs",
+          "nameForms": [
+            {
+              "fullText": "Rachel HIRSCH LEVI",
+              "parts": [
+                {
+                  "value": "Rachel HIRSCH",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "LEVI",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Birth",
+          "date": {
+            "original": "About 1773"
+          },
+          "place": {
+            "original": "Bergheim"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Death",
+          "date": {
+            "original": "04-Mar-1823"
+          },
+          "place": {
+            "original": "Muenstereifel"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Burial",
+          "value": "1",
+          "date": {
+            "original": "22 Adar 5583"
+          },
+          "place": {
+            "original": "Bad Muenstereifel, Bad Münstereifel, Germany"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Nathan HIRSCH",
+              "parts": [
+                {
+                  "value": "Nathan",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "HIRSCH",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Adelheid HIRSCH LEVI",
+              "parts": [
+                {
+                  "value": "Adelheid HIRSCH",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "LEVI",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "Levi WOLFF",
+              "parts": [
+                {
+                  "value": "Levi",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "WOLFF",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#1"
+      },
+      "person2": {
+        "resource": "#J_GERMANY_0002258"
+      },
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/ParentChild",
+      "person1": {
+        "resource": "#2"
+      },
+      "person2": {
+        "resource": "#J_GERMANY_0002258"
+      },
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    },
+    {
+      "type": "http://gedcomx.org/Couple",
+      "person1": {
+        "resource": "#J_GERMANY_0002258"
+      },
+      "person2": {
+        "resource": "#3"
+      },
+      "sources": [
+        {
+          "description": "#4"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "4",
+      "citations": [
+        {
+          "value": "\"JewishGen Online Worldwide Burial Registry - Germany\", database, JewishGen (https://www.jewishgen.org/search/jowbr-record.php?rec=J_GERMANY_0002258 : accessed 17 April 2013), entry for Rachel HIRSCH WOLFF, Bad Muenstereifel, Bad Münstereifel, Germany."
+        }
+      ],
+      "about": "https://www.jewishgen.org/search/jowbr-record.php?rec=J_GERMANY_0002258",
+      "titles": [
+        {
+          "value": "Rachel HIRSCH WOLFF - JewishGen Online Worldwide Burial Registry - Germany"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "JewishGen"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.jewishgen.org/"
+      }
+    }
+  ]
+}

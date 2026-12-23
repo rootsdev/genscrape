@@ -1,0 +1,115 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "J_GERMANY_0002258",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://jewishgen/J_GERMANY_0002258"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "Rachel",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "WOLFF",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ],
+              "fullText": "Rachel WOLFF"
+            }
+          ]
+        },
+        {
+          "type": "http://gedcomx.org/BirthName",
+          "nameForms": [
+            {
+              "fullText": "Rachel HIRSCH",
+              "parts": [
+                {
+                  "value": "Rachel",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "HIRSCH",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "http://gedcomx.org/AlsoKnownAs",
+          "nameForms": [
+            {
+              "fullText": "Rachel LEVI",
+              "parts": [
+                {
+                  "value": "Rachel",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "LEVI",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Burial",
+          "date": {
+            "original": "22 Adar 5583"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "\"JewishGen Online Worldwide Burial Registry - Germany\", database, JewishGen (https://jewishgen.org/search/jowbr-record.php?rec=J_GERMANY_0002258 : accessed 17 April 2013), entry for Rachel WOLFF."
+        }
+      ],
+      "about": "https://jewishgen.org/search/jowbr-record.php?rec=J_GERMANY_0002258",
+      "titles": [
+        {
+          "value": "Rachel WOLFF - JewishGen Online Worldwide Burial Registry - Germany"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "JewishGen"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.jewishgen.org/"
+      }
+    }
+  ]
+}
