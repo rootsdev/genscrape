@@ -598,7 +598,7 @@ function buildHtml(ctx){
     '<div class="prose">' + renderMarkdown(ctx.contributing) + '</div>' +
     '<p>Read <a href="' + GITHUB + '/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> on GitHub, or request a site with the <a href="' + GITHUB + '/issues/new?template=new-scraper.yml">New Scraper Request</a> form.</p>' +
     '<h3>Credits</h3>' +
-    '<p>GenScrape was created and is maintained by Justin York (<a href="https://github.com/justincy">@justincy</a>) and Dōvy Paukstys (<a href="https://github.com/dovy">@dovy</a>).</p>'
+    '<p>GenScrape was created by Justin York (<a href="https://github.com/justincy">@justincy</a>) and is maintained by Dōvy Paukstys (<a href="https://github.com/dovy">@dovy</a>).</p>'
   );
 
   return '<!doctype html>\n<html lang="en">\n<head>\n' +
@@ -651,7 +651,7 @@ function buildHtml(ctx){
       '</aside>\n' +
       '<main>' + hello + gettingStarted + using + lazy + sites + data + trouble + changelog + contributing + '</main>\n' +
     '</div>\n' +
-    '<footer class="footer"><div>Created and maintained by Justin York (@justincy) and Dōvy Paukstys (@dovy).</div><div>MIT License · <a href="' + GITHUB + '">rootsdev/genscrape</a></div></footer>\n' +
+    '<footer class="footer"><div>GenScrape was created by Justin York (<a href="https://github.com/justincy">@justincy</a>) and is maintained by Dōvy Paukstys (<a href="https://github.com/dovy">@dovy</a>).</div><div>MIT License · <a href="' + GITHUB + '">rootsdev/genscrape</a></div></footer>\n' +
     '<script src="app.js"></script>\n' +
     '</body>\n</html>\n';
 }

@@ -29,4 +29,4 @@ genscrape().on('data', function(data){
 
 ## Credits
 
-Created and maintained by Justin York ([@justincy](https://github.com/justincy)) and Dōvy Paukstys ([@dovy](https://github.com/dovy)). MIT License.
+GenScrape was created by Justin York ([@justincy](https://github.com/justincy)) and is maintained by Dōvy Paukstys ([@dovy](https://github.com/dovy)). MIT License.
