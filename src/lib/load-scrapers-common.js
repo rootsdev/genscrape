@@ -18,7 +18,7 @@ var SITE_NAMES = {
   'findagrave-new': 'Find A Grave',
   'findmypast-record': 'findmypast historical records',
   'findmypast-tree': 'findmypast tree profiles',
-  'fold3-memorial': 'Fold3',
+  'fold3': 'Fold3',
   'freecen': 'FreeCEN',
   'freereg': 'FreeREG',
   'gedbas': 'GEDBAS',

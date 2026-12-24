@@ -1,0 +1,89 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "616517685",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://fold3/image/616517685"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "parts": [
+                {
+                  "value": "John Minson",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Galt",
+                  "type": "http://gedcomx.org/Surname"
+                }
+              ],
+              "fullText": "Galt, John Minson"
+            }
+          ]
+        }
+      ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Residence",
+          "place": {
+            "original": "Virginia"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/MilitaryService",
+          "value": "US Revolutionary War; Army; Served for United States of America",
+          "place": {
+            "original": "Virginia, USA"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "\"Fold3\", database and images (https://www.fold3.com : accessed 17 April 2013), \"Galt, John Minson - Page 6 - US, Virginia Half Pay Pension Application Files, 1778-1875\" (https://www.fold3.com/image/616517685/galt-john-minson-page-6-us-virginia-half-pay-pension-application-files-1778-1875), image."
+        }
+      ],
+      "about": "https://www.fold3.com/image/616517685/galt-john-minson-page-6-us-virginia-half-pay-pension-application-files-1778-1875",
+      "titles": [
+        {
+          "value": "Galt, John Minson - Page 6 - US, Virginia Half Pay Pension Application Files, 1778-1875"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Fold3"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.fold3.com/"
+      }
+    }
+  ]
+}

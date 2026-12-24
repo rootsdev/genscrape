@@ -59,6 +59,7 @@ describe('main', function(){
     expect(ids).to.include('austcemindex');
     expect(ids).to.include('familytreenow');
     expect(ids).to.include('jewishgen');
+    expect(ids).to.include('fold3');
     expect(sites.filter(function(site){ return site.id === 'myheritage-person'; })[0].patterns.length).to.equal(2);
 
     sites.forEach(function(site){

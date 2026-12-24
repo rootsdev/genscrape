@@ -169,7 +169,7 @@ from the same record on the same website.
 * [Canadian Virtual War Memorial](https://www.veterans.gc.ca/eng/remembrance/memorials/canadian-virtual-war-memorial)
 * [Digitalarkivet](https://www.digitalarkivet.no) (Norwegian National Archives) census and church book person records
 * [FamilySearch Ancestors](https://ancestors.familysearch.org) public person pages
-* [Fold3](https://www.fold3.com) memorial pages
+* [Fold3](https://www.fold3.com) memorial pages and image/record pages
 * [FreeCEN](https://www.freecen.org.uk) census record details
 * [FreeREG](https://www.freereg.org.uk) baptism, marriage and burial record details
 * [GEDBAS](https://gedbas.genealogy.net) person pages

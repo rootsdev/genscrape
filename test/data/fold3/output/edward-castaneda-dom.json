@@ -1,0 +1,112 @@
+{
+  "description": "#1",
+  "persons": [
+    {
+      "id": "653595675",
+      "identifiers": {
+        "genscrape": [
+          "genscrape://fold3/memorial/653595675"
+        ]
+      },
+      "principal": true,
+      "names": [
+        {
+          "nameForms": [
+            {
+              "fullText": "\"Edward\" Avelardo V. Castaneda",
+              "parts": [
+                {
+                  "value": "Avelardo V.",
+                  "type": "http://gedcomx.org/Given"
+                },
+                {
+                  "value": "Castaneda",
+                  "type": "http://gedcomx.org/Surname"
+                },
+                {
+                  "value": "Edward",
+                  "type": "http://gedcomx.org/Nickname"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "type": "http://gedcomx.org/Death",
+          "value": "Killed in Action",
+          "date": {
+            "original": "8 Nov 1943"
+          },
+          "place": {
+            "original": "Italy"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Burial",
+          "place": {
+            "original": "Sicily-Rome American Cemetery; Plot E, Row 14, Grave 23"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/MilitaryService",
+          "value": "World War II; Private First Class; 30th Infantry Regiment, 3rd Infantry Division; Army; Service number 38161571; Served for United States of America",
+          "date": {
+            "original": "1939 - 1945"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/MilitaryAward",
+          "value": "Silver Star"
+        },
+        {
+          "type": "http://gedcomx.org/MilitaryAward",
+          "value": "Purple Heart"
+        },
+        {
+          "type": "http://gedcomx.org/MilitaryAward",
+          "value": "Gold Star"
+        }
+      ],
+      "sources": [
+        {
+          "description": "#1"
+        }
+      ]
+    }
+  ],
+  "sourceDescriptions": [
+    {
+      "id": "1",
+      "citations": [
+        {
+          "value": "\"Fold3\", database and images (https://www.fold3.com : accessed 17 April 2013), \"\"Edward\" Avelardo V. Castaneda\" (https://www.fold3.com/memorial/653595675/edward-avelardo-v-castaneda), memorial page."
+        }
+      ],
+      "about": "https://www.fold3.com/memorial/653595675/edward-avelardo-v-castaneda",
+      "titles": [
+        {
+          "value": "\"Edward\" Avelardo V. Castaneda"
+        }
+      ],
+      "repository": {
+        "resource": "#agent"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent",
+      "names": [
+        {
+          "lang": "en",
+          "value": "Fold3"
+        }
+      ],
+      "homepage": {
+        "resource": "https://www.fold3.com/"
+      }
+    }
+  ]
+}
