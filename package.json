@@ -1,6 +1,6 @@
 {
   "name": "genscrape",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "genscrape",
   "main": "src/main.js",
   "scripts": {
@@ -8,8 +8,7 @@
     "test:record": "GENSCRAPE_RECORDING=record npm test",
     "test:record:debug": "DEBUG=genscrape:* npm run test:record",
     "test:debug": "DEBUG=genscrape:* npm test",
-    "coverage": "istanbul cover ./node_modules/mocha/bin/_mocha -- --recursive",
-    "coveralls": "istanbul cover ./node_modules/mocha/bin/_mocha --report lcovonly -- --recursive && cat ./coverage/lcov.info | coveralls && rm -rf ./coverage",
+    "coverage": "c8 --reporter=text --reporter=json-summary --reporter=html --include=src mocha --recursive",
     "build": "mkdir -p dist && npm run build:dev && npm run build:min",
     "build:dev": "webpack",
     "build:min": "webpack --env production",
@@ -40,9 +39,8 @@
     "@babel/preset-env": "^7.29.20",
     "babel-loader": "^10.1.1",
     "bannerjs": "^1.0.5",
+    "c8": "^12.0.0",
     "chai": "3.5.0",
-    "coveralls": "3.1.1",
-    "istanbul": "0.4.5",
     "jsdom": "16.5.0",
     "minimizer-webpack-plugin": "^5.16.2",
     "mocha": "12.0.3",

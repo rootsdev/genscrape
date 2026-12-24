@@ -97,5 +97,53 @@ describe('main', function(){
     expect(added.name).to.equal('Example Site');
     genscrape._scrapers.pop();
   });
+
+  it('ignores invalid register arguments and non-object metadata', function(){
+    var before = genscrape._scrapers.length;
+    genscrape.register('not-an-array', function(){});
+    genscrape.register([/x/], 'not-a-function');
+    expect(genscrape._scrapers.length).to.equal(before);
+
+    genscrape.register([/https:\/\/example\.test\/num\/\d+/], function(){}, 12);
+    var added = genscrape._scrapers[genscrape._scrapers.length - 1];
+    expect(added.id).to.equal(undefined);
+    genscrape._scrapers.pop();
+  });
+
+  it('emits error when a matched scraper throws', function(done){
+    genscrape.register([/https:\/\/throw\.test\//], function(){
+      throw new Error('scraper boom');
+    }, 'throw-site');
+    helpers.mockWindow('https://throw.test/', function(){
+      genscrape({ generic: false })
+        .on('error', function(err){
+          expect(err.message).to.equal('scraper boom');
+          genscrape._scrapers.pop();
+          done();
+        })
+        .on('data', function(){
+          genscrape._scrapers.pop();
+          done(new Error('throwing scraper should not emit data'));
+        });
+    });
+  });
+
+  it('emits noMatch when the generic extractor throws', function(done){
+    helpers.mockWindow('http://generic-throw.test/page', function(){
+      var original = window.document.querySelectorAll;
+      window.document.querySelectorAll = function(){
+        throw new Error('generic boom');
+      };
+      genscrape()
+        .on('noMatch', function(){
+          window.document.querySelectorAll = original;
+          done();
+        })
+        .on('data', function(){
+          window.document.querySelectorAll = original;
+          done(new Error('generic throw should not emit data'));
+        });
+    });
+  });
   
 });

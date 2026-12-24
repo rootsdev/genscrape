@@ -95,10 +95,11 @@ Before opening a pull request:
 
 ```
 npm test
+npm run coverage
 npm run build
 ```
 
-`npm test` must pass on Node 20 and 22. `npm run build` writes
+`npm test` and `npm run coverage` must pass on Node 20 and 22. `npm run build` writes
 `dist/genscrape.js` and `dist/genscrape.min.js`. Both bundles should still
 export `window.genscrape` and include every scraper.
 

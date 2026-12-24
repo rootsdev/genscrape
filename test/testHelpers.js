@@ -36,6 +36,18 @@ var helpers = module.exports = {
   },
 
   /**
+   * Creates a window and DOM from an HTML string with the url of `location`
+   */
+  mockHtml: function(location, html, callback){
+    debug('mockHtml', location);
+    env({
+      html: html,
+      url: location,
+      done: doneHandler(callback)
+    });
+  },
+
+  /**
    * Setup a test runner that loads an HTML page, funs genscrape, then handles the output.
    *
    * @param {String} scraperName
@@ -95,43 +107,45 @@ var helpers = module.exports = {
 
     return function(treeId, personId){
 
-      var testName = config.testName.apply(null, arguments),
+      var args = arguments,
+          testName = config.testName.apply(null, args),
           inputFile = `${pagesDir}/${testName}.json`,
           outputFile = `${outputDir}/${testName}.json`,
-          windowPath = config.windowPath.apply(null, arguments);
+          windowPath = config.windowPath.apply(null, args),
           ajaxPath = null;
       // Only use ajaxPath if it is set
       if (typeof config.ajaxPath === 'function') {
-        ajaxPath = config.ajaxPath.apply(null, arguments);
+        ajaxPath = config.ajaxPath.apply(null, args);
       }
 
       runnerDebug(`setup ${testName}`);
 
-      // Setup nock to respond to the AJAX request that will be made by the scraper
-      if (ajaxPath) {
-        nock(config.domain)
-          .defaultReplyHeaders({
-            'content-type': 'application/json'
-          })
-          .get(ajaxPath)
-          .replyWithFile(200, inputFile);
-      }
-
-      if (config.ajaxPaths) {
-        for (var i in config.ajaxPaths) {
-          var ajaxConfig = config.ajaxPaths[i].apply(null, arguments);
-          nock(config.domain)
-            .defaultReplyHeaders({
-              'content-type': ajaxConfig.type || 'application/json'
-            })
-            .get(ajaxConfig.path)
-            .replyWithFile(200, `${pagesDir}/${ajaxConfig.file}`);
-        }
-      }
-
       // Create and return the actual test method
       return function(done){
         runnerDebug(`test ${testName}`);
+
+        // Setup nock when the test runs so later cleanAll() calls cannot wipe
+        // interceptors that were registered while mocha was loading files.
+        if (ajaxPath) {
+          nock(config.domain)
+            .defaultReplyHeaders({
+              'content-type': 'application/json'
+            })
+            .get(ajaxPath)
+            .replyWithFile(200, inputFile);
+        }
+
+        if (config.ajaxPaths) {
+          for (var i in config.ajaxPaths) {
+            var ajaxConfig = config.ajaxPaths[i].apply(null, args);
+            nock(config.domain)
+              .defaultReplyHeaders({
+                'content-type': ajaxConfig.type || 'application/json'
+              })
+              .get(ajaxConfig.path)
+              .replyWithFile(200, `${pagesDir}/${ajaxConfig.file}`);
+          }
+        }
 
         // Setup a mock browser window
         helpers.mockWindow(`${config.domain}${windowPath}`, function(){
@@ -218,9 +232,15 @@ function mockDate(time){
   return new originalDate(time || 1366181442678);
 }
 
+mockDate.UTC = originalDate.UTC.bind(originalDate);
+mockDate.parse = originalDate.parse.bind(originalDate);
+mockDate.prototype = originalDate.prototype;
+
 beforeEach(function(){
   global.Date = mockDate;
   global.Date.now = originalDate.now;
+  global.Date.UTC = originalDate.UTC.bind(originalDate);
+  global.Date.parse = originalDate.parse.bind(originalDate);
 });
 
 afterEach(function(){
