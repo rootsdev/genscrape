@@ -1,0 +1,69 @@
+name: New Scraper Request
+description: Request genscrape support for a genealogy or historical records website
+title: "Add support for "
+labels: ["new scraper"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a site! Please share a real record page URL and let us know whether the site is behind a login or paywall.
+        **Never post passwords or login credentials in a public GitHub issue.**
+
+  - type: input
+    id: site_name
+    attributes:
+      label: Website name
+      placeholder: e.g. ScotlandsPeople
+    validations:
+      required: true
+
+  - type: input
+    id: site_url
+    attributes:
+      label: Website URL
+      placeholder: https://example.org/
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample_urls
+    attributes:
+      label: Sample record page URL(s)
+      description: Link 1–3 individual record or person pages you want genscrape to support.
+      placeholder: |
+        https://example.org/record/12345
+    validations:
+      required: true
+
+  - type: dropdown
+    id: paywall
+    attributes:
+      label: Is this site paywalled or login-required?
+      options:
+        - No — record pages are publicly viewable without an account
+        - Free account required (no paid subscription)
+        - Paid subscription or credits required (paywalled)
+        - Partially paywalled (some collections/pages are free, others paid)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: share_access
+    attributes:
+      label: If paywalled or login-required, can you help us access a sample page?
+      description: We need real record HTML to build and test a scraper. Never post credentials here — if you select yes, we'll coordinate privately.
+      options:
+        - Not applicable (site is public)
+        - Yes — I can share saved HTML of a few sample record pages
+        - Yes — I'm willing to share temporary login details for an afternoon so you can build and test the scraper
+        - No — I don't have access or can't share
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional details
+      description: Record types, key fields to capture, country domains, or anything else helpful.
+    validations:
+      required: false
