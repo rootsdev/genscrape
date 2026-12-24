@@ -5,7 +5,7 @@
       "id": "529885239",
       "identifiers": {
         "genscrape": [
-          "genscrape://fold3-memorial/529885239"
+          "genscrape://fold3/memorial/529885239"
         ]
       },
       "principal": true,
@@ -45,6 +45,9 @@
           ]
         }
       ],
+      "gender": {
+        "type": "http://gedcomx.org/Female"
+      },
       "facts": [
         {
           "type": "http://gedcomx.org/Birth",
@@ -80,18 +83,8 @@
           }
         },
         {
-          "type": "http://gedcomx.org/Residence",
-          "place": {
-            "original": "Iowa City, Iowa"
-          }
-        },
-        {
-          "type": "http://gedcomx.org/Ethnicity",
-          "value": "Caucasian"
-        },
-        {
           "type": "http://gedcomx.org/MilitaryService",
-          "value": "World War II; First Lieutenant, U.S. Army Air Forces; 1202nd Army Air Force Base Unit; Service number O-499564",
+          "value": "World War II; First Lieutenant, U.S. Army Air Forces; 1202nd Army Air Force Base Unit; Service number O-499564; Served for United States of America",
           "date": {
             "original": "1939 - 1945"
           }
@@ -123,11 +116,24 @@
         {
           "type": "http://gedcomx.org/MilitaryAward",
           "value": "Gold Star"
+        },
+        {
+          "type": "http://gedcomx.org/Residence",
+          "place": {
+            "original": "Iowa"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Residence",
+          "place": {
+            "original": "Iowa City, Iowa"
+          }
+        },
+        {
+          "type": "http://gedcomx.org/Ethnicity",
+          "value": "Caucasian"
         }
       ],
-      "gender": {
-        "type": "http://gedcomx.org/Female"
-      },
       "sources": [
         {
           "description": "#4"
@@ -265,13 +271,13 @@
       "id": "4",
       "citations": [
         {
-          "value": "Fold3, \"Alfred R Ellis\" (https://www.fold3.com/memorial/529885239/alfred-r-ellis : accessed 17 April 2013), memorial page."
+          "value": "\"Fold3\", database and images (https://www.fold3.com : accessed 17 April 2013), \"Alfred R Ellis\" (https://www.fold3.com/memorial/529885239/alfred-r-ellis), memorial page."
         }
       ],
       "about": "https://www.fold3.com/memorial/529885239/alfred-r-ellis",
       "titles": [
         {
-          "value": "Alfred R Ellis - Fold3 Memorial"
+          "value": "Alfred R Ellis"
         }
       ],
       "repository": {
@@ -289,7 +295,7 @@
         }
       ],
       "homepage": {
-        "resource": "https://www.fold3.com"
+        "resource": "https://www.fold3.com/"
       }
     }
   ]

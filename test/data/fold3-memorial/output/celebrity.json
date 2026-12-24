@@ -5,7 +5,7 @@
       "id": "630019169",
       "identifiers": {
         "genscrape": [
-          "genscrape://fold3-memorial/630019169"
+          "genscrape://fold3/memorial/630019169"
         ]
       },
       "principal": true,
@@ -79,6 +79,9 @@
           ]
         }
       ],
+      "gender": {
+        "type": "http://gedcomx.org/Male"
+      },
       "facts": [
         {
           "type": "http://gedcomx.org/Birth",
@@ -105,6 +108,13 @@
           }
         },
         {
+          "type": "http://gedcomx.org/MilitaryService",
+          "value": "World War II; Army; Served for United States of America",
+          "date": {
+            "original": "1939 - 1945"
+          }
+        },
+        {
           "type": "http://gedcomx.org/Ethnicity",
           "value": "African-American"
         },
@@ -115,18 +125,8 @@
         {
           "type": "http://gedcomx.org/Religion",
           "value": "Judaism"
-        },
-        {
-          "type": "http://gedcomx.org/MilitaryService",
-          "value": "World War II; Army",
-          "date": {
-            "original": "1939 - 1945"
-          }
         }
       ],
-      "gender": {
-        "type": "http://gedcomx.org/Male"
-      },
       "sources": [
         {
           "description": "#4"
@@ -264,13 +264,13 @@
       "id": "4",
       "citations": [
         {
-          "value": "Fold3, \"Sammy Davis, Jr.\" (https://www.fold3.com/memorial/630019169/sammy-davis-jr : accessed 17 April 2013), memorial page."
+          "value": "\"Fold3\", database and images (https://www.fold3.com : accessed 17 April 2013), \"Sammy Davis, Jr.\" (https://www.fold3.com/memorial/630019169/sammy-davis-jr), memorial page."
         }
       ],
       "about": "https://www.fold3.com/memorial/630019169/sammy-davis-jr",
       "titles": [
         {
-          "value": "Sammy Davis, Jr. - Fold3 Memorial"
+          "value": "Sammy Davis, Jr."
         }
       ],
       "repository": {
@@ -288,7 +288,7 @@
         }
       ],
       "homepage": {
-        "resource": "https://www.fold3.com"
+        "resource": "https://www.fold3.com/"
       }
     }
   ]

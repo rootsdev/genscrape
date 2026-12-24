@@ -5,7 +5,7 @@
       "id": "529923576",
       "identifiers": {
         "genscrape": [
-          "genscrape://fold3-memorial/529923576"
+          "genscrape://fold3/memorial/529923576"
         ]
       },
       "principal": true,
@@ -59,6 +59,9 @@
           "type": "http://gedcomx.org/Death",
           "date": {
             "original": "Apr 3, 1944"
+          },
+          "place": {
+            "original": "3-Apr-44"
           }
         },
         {
@@ -69,7 +72,7 @@
         },
         {
           "type": "http://gedcomx.org/MilitaryService",
-          "value": "World War II; Second Lieutenant, U.S. Army Air Forces; 741st Bomber Squadron, 455th Bomber Group, Heavy; Service number O-735152",
+          "value": "World War II; Second Lieutenant, U.S. Army Air Forces; 741st Bomber Squadron, 455th Bomber Group, Heavy; Service number O-735152; Served for United States of America",
           "date": {
             "original": "1939 - 1945"
           }
@@ -85,6 +88,12 @@
         {
           "type": "http://gedcomx.org/MilitaryAward",
           "value": "Gold Star"
+        },
+        {
+          "type": "http://gedcomx.org/Residence",
+          "place": {
+            "original": "New Jersey"
+          }
         }
       ],
       "sources": [
@@ -99,13 +108,13 @@
       "id": "1",
       "citations": [
         {
-          "value": "Fold3, \"Ernest R Ackerman\" (https://www.fold3.com/memorial/529923576/ernest-r-ackerman : accessed 17 April 2013), memorial page."
+          "value": "\"Fold3\", database and images (https://www.fold3.com : accessed 17 April 2013), \"Ernest R Ackerman\" (https://www.fold3.com/memorial/529923576/ernest-r-ackerman), memorial page."
         }
       ],
       "about": "https://www.fold3.com/memorial/529923576/ernest-r-ackerman",
       "titles": [
         {
-          "value": "Ernest R Ackerman - Fold3 Memorial"
+          "value": "Ernest R Ackerman"
         }
       ],
       "repository": {
@@ -123,7 +132,7 @@
         }
       ],
       "homepage": {
-        "resource": "https://www.fold3.com"
+        "resource": "https://www.fold3.com/"
       }
     }
   ]
