@@ -1,3 +1,9 @@
+/**
+ * @site Geneanet
+ * @url https://www.geneanet.org/
+ * @pages Family tree person pages
+ * @description Geneanet GeneWeb family tree person pages.
+ */
 var debug = require('debug')('genscrape:scrapers:geneanet'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

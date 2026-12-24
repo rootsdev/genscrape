@@ -1,3 +1,9 @@
+/**
+ * @site Canadian Virtual War Memorial
+ * @url https://www.veterans.gc.ca/en/remembrance/memorials/canadian-virtual-war-memorial
+ * @pages Memorial detail pages
+ * @description Canadian Virtual War Memorial detail pages.
+ */
 var debug = require('debug')('genscrape:scrapers:cvwm'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

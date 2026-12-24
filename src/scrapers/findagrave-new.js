@@ -1,3 +1,9 @@
+/**
+ * @site Find A Grave
+ * @url https://www.findagrave.com/
+ * @pages Memorial pages
+ * @description Current Find A Grave memorial pages.
+ */
 var debug = require('debug')('genscrape:scrapers:findagrave-new'),
     utils = require('../lib/utils'),
     findagraveName = require('../lib/findagrave-name'),

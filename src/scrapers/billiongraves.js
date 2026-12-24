@@ -1,3 +1,9 @@
+/**
+ * @site BillionGraves
+ * @url https://billiongraves.com/
+ * @pages Grave pages
+ * @description BillionGraves grave record pages.
+ */
 var debug = require('debug')('genscrape:scrapers:billiongraves'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

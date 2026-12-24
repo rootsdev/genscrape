@@ -1,3 +1,9 @@
+/**
+ * @site American Battle Monuments Commission
+ * @url https://www.abmc.gov/
+ * @pages Profile pages
+ * @description ABMC burial and memorial profile pages.
+ */
 var debug = require('debug')('genscrape:scrapers:abmc'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

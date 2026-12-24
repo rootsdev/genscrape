@@ -1,3 +1,9 @@
+/**
+ * @site Rodovid
+ * @url https://rodovid.org/
+ * @pages Person pages
+ * @description Rodovid person pages.
+ */
 var debug = require('debug')('genscrape:scrapers:rodovid'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

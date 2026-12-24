@@ -1,3 +1,9 @@
+/**
+ * @site Ancestry tree profiles
+ * @url https://www.ancestry.com/
+ * @pages Family tree person profiles
+ * @description Ancestry, Ancestry Institution, and Ancestry Library tree person pages across country domains.
+ */
 var debug = require('debug')('genscrape:scrapers:ancestry-person'),
     utils = require('../lib/utils'),
     ancestry = require('../lib/ancestry'),

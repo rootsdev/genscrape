@@ -1,3 +1,9 @@
+/**
+ * @site FreeREG
+ * @url https://www.freereg.org.uk/
+ * @pages Baptism, marriage, and burial records
+ * @description FreeREG baptism, marriage, and burial record detail pages.
+ */
 var debug = require('debug')('genscrape:scrapers:freereg'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

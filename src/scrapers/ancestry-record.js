@@ -1,3 +1,9 @@
+/**
+ * @site Ancestry historical records
+ * @url https://www.ancestry.com/
+ * @pages Historical record detail pages
+ * @description Ancestry search, collection, and discovery UI record pages across country domains.
+ */
 var debug = require('debug')('genscrape:scrapers:ancestry-record'),
     utils = require('../lib/utils'),
     ancestry = require('../lib/ancestry'),

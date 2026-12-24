@@ -1,3 +1,9 @@
+/**
+ * @site FamilySearch historical records
+ * @url https://www.familysearch.org/
+ * @pages Historical record pages
+ * @description FamilySearch historical record ark pages.
+ */
 var debug = require('debug')('genscrape:scrapers:familysearch-record'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

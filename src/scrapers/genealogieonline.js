@@ -1,3 +1,9 @@
+/**
+ * @site Genealogie Online
+ * @url https://www.genealogieonline.nl/
+ * @pages Person pages
+ * @description Genealogie Online person pages.
+ */
 var debug = require('debug')('genscrape:scrapers:genealogieonline'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js'),

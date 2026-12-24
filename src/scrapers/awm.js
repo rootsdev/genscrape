@@ -1,3 +1,9 @@
+/**
+ * @site Australian War Memorial
+ * @url https://www.awm.gov.au/
+ * @pages Roll of Honour records
+ * @description Australian War Memorial Roll of Honour collection records.
+ */
 var debug = require('debug')('genscrape:scrapers:awm'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

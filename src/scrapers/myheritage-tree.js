@@ -1,3 +1,9 @@
+/**
+ * @site MyHeritage family trees
+ * @url https://www.myheritage.com/
+ * @pages Family tree views
+ * @description MyHeritage family tree views that load person cards over AJAX.
+ */
 var debug = require('debug')('genscrape:scrapers:myheritage-tree'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

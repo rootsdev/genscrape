@@ -7,7 +7,19 @@ scraper matches a URL, reads the current page, and emits GEDCOM X.
 
 1. Create `src/scrapers/<site-id>.js`. Scrapers in that directory are loaded
    automatically in Node and in the webpack UMD build; you do not need to edit
-   `src/main.js`.
+   `src/main.js`. Start the file with a header comment that documents the site:
+
+   ```js
+   /**
+    * @site Example Archive
+    * @url https://example.com/
+    * @pages Person pages
+    * @description Example Archive person profile pages.
+    */
+   ```
+
+   The docs site Supported Sites directory is generated from these headers plus
+   `genscrape.getSupportedSites()`.
 2. Export a function that receives `register` and calls
    `register(urls, scraper)`:
    - `urls` is an array of `RegExp` objects. `utils.urlPatternToRegex()` turns
@@ -24,6 +36,12 @@ scraper matches a URL, reads the current page, and emits GEDCOM X.
 Minimal scraper:
 
 ```js
+/**
+ * @site Example Archive
+ * @url https://example.com/
+ * @pages Person pages
+ * @description Example Archive person profile pages.
+ */
 var utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');
 
@@ -86,9 +104,11 @@ export `window.genscrape` and include every scraper.
 
 ## Update the docs
 
-- Add the site to the **Supported Sites** list in `README.md`.
+- The GitHub Pages site is generated from source (`npm run docs:build`). A new
+  scraper in `src/scrapers/` appears automatically in the Supported Sites
+  directory; you do not need to edit `README.md`.
 - If the scraper uses a GEDCOM X field that is not already described, update
-  the Data Model section (or `docs/gedcomx-model.md`).
+  `docs/gedcomx-model.md`.
 - Describe any login, AJAX, or URL-matching quirks in the pull request.
 
 ## Pull requests

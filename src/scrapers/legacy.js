@@ -1,3 +1,9 @@
+/**
+ * @site Legacy.com
+ * @url https://www.legacy.com/
+ * @pages Obituaries
+ * @description Legacy.com obituary pages.
+ */
 var debug = require('debug')('genscrape:scrapers:legacy'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

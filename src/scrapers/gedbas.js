@@ -1,3 +1,9 @@
+/**
+ * @site GEDBAS
+ * @url https://gedbas.genealogy.net/
+ * @pages Person pages
+ * @description GEDBAS person pages.
+ */
 var debug = require('debug')('genscrape:scrapers:gedbas'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

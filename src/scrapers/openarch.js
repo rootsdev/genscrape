@@ -1,3 +1,9 @@
+/**
+ * @site Open Archives
+ * @url https://www.openarchieven.nl/
+ * @pages Record pages
+ * @description Open Archives and OpenArchieven record pages.
+ */
 var debug = require('debug')('genscrape:scrapers:openarch'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js'),

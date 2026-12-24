@@ -1,3 +1,9 @@
+/**
+ * @site AlleGroningers
+ * @url https://www.allegroningers.nl/
+ * @pages Civil registration deeds
+ * @description AlleGroningers Memorix deed record pages.
+ */
 var debug = require('debug')('genscrape:scrapers:allegroningers'),
     memorix = require('../lib/memorix-deeds');
 

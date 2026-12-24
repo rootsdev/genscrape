@@ -1,3 +1,9 @@
+/**
+ * @site Archieven.nl
+ * @url https://www.archieven.nl/
+ * @pages Civil registration record details
+ * @description Archieven.nl birth, marriage, and death record detail pages.
+ */
 var debug = require('debug')('genscrape:scrapers:archieven'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

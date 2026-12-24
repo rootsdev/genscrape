@@ -1,3 +1,9 @@
+/**
+ * @site WeRelate
+ * @url https://www.werelate.org/
+ * @pages Person pages
+ * @description WeRelate person wiki pages.
+ */
 var debug = require('debug')('genscrape:scrapers:werela'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

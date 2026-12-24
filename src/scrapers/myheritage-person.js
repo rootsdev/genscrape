@@ -1,3 +1,9 @@
+/**
+ * @site MyHeritage tree profiles
+ * @url https://www.myheritage.com/
+ * @pages Tree person profiles
+ * @description MyHeritage family tree person profile pages.
+ */
 var debug = require('debug')('genscrape:scrapers:ancestry-person'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

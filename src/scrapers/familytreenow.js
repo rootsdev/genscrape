@@ -1,3 +1,9 @@
+/**
+ * @site FamilyTreeNow
+ * @url https://www.familytreenow.com/
+ * @pages Census and vital record details
+ * @description FamilyTreeNow record detail views. Search result lists emit noData.
+ */
 var debug = require('debug')('genscrape:scrapers:familytreenow'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');
