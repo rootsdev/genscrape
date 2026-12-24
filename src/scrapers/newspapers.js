@@ -1,3 +1,9 @@
+/**
+ * @site Newspapers.com
+ * @url https://www.newspapers.com/
+ * @pages Image, article, and clipping pages
+ * @description Newspapers.com image, article, and clipping pages, plus the newsp.com short domain.
+ */
 var debug = require('debug')('genscrape:scrapers:newspapers'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

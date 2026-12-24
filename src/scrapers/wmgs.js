@@ -1,3 +1,9 @@
+/**
+ * @site Western Michigan Genealogical Society
+ * @url http://data.wmgs.org/
+ * @pages FileMaker record detail pages
+ * @description WMGS FileMaker record detail pages. Search forms and index pages emit noData.
+ */
 var debug = require('debug')('genscrape:scrapers:wmgs'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

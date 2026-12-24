@@ -1,3 +1,9 @@
+/**
+ * @site Fold3
+ * @url https://www.fold3.com/
+ * @pages Memorial pages and image/record pages
+ * @description Fold3 memorial pages and image/record pages, including paywalled image metadata.
+ */
 var debug = require('debug')('genscrape:scrapers:fold3'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

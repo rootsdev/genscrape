@@ -1,3 +1,9 @@
+/**
+ * @site WikiTree
+ * @url https://www.wikitree.com/
+ * @pages Person profiles
+ * @description WikiTree person profile pages.
+ */
 var debug = require('debug')('genscrape:scrapers:wikitree'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js'),

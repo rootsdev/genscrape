@@ -1,3 +1,9 @@
+/**
+ * @site FamilySearch Family Tree
+ * @url https://www.familysearch.org/
+ * @pages Family Tree person pages
+ * @description FamilySearch Family Tree person detail pages, including in-app navigation.
+ */
 var debug = require('debug')('genscrape:scrapers:familysearch-ancestor'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

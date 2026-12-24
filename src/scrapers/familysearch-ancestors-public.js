@@ -1,3 +1,9 @@
+/**
+ * @site FamilySearch Ancestors
+ * @url https://ancestors.familysearch.org/
+ * @pages Public person pages
+ * @description Public FamilySearch Ancestors person pages.
+ */
 var debug = require('debug')('genscrape:scrapers:familysearch-ancestors-public'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

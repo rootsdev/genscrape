@@ -1,3 +1,9 @@
+/**
+ * @site Geni
+ * @url https://www.geni.com/
+ * @pages Person profiles
+ * @description Geni person profile pages.
+ */
 var debug = require('debug')('genscrape:scrapers:geni'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

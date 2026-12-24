@@ -1,3 +1,9 @@
+/**
+ * @site WieWasWie
+ * @url https://www.wiewaswie.nl/
+ * @pages Person and record pages
+ * @description WieWasWie person and record detail pages in Dutch and English.
+ */
 var debug = require('debug')('genscrape:scrapers:wiewaswie'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

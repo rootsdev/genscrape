@@ -1,3 +1,9 @@
+/**
+ * @site Find A Grave (legacy)
+ * @url https://www.findagrave.com/
+ * @pages Legacy memorial and random-walk pages
+ * @description Legacy Find A Grave cgi-bin memorial pages, including sh random-walk views.
+ */
 var debug = require('debug')('genscrape:scrapers:findagrave'),
     utils = require('../lib/utils'),
     findagraveName = require('../lib/findagrave-name'),

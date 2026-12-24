@@ -1,3 +1,9 @@
+/**
+ * @site AlleFriezen
+ * @url https://allefriezen.nl/
+ * @pages Civil registration deeds
+ * @description AlleFriezen Memorix deed record pages.
+ */
 var debug = require('debug')('genscrape:scrapers:allefriezen'),
     memorix = require('../lib/memorix-deeds');
 

@@ -1,3 +1,9 @@
+/**
+ * @site findmypast tree profiles
+ * @url https://www.findmypast.com/
+ * @pages Family tree person profiles
+ * @description findmypast family tree person pages.
+ */
 var debug = require('debug')('genscrape:scrapers:findmypast-tree'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

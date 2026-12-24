@@ -1,3 +1,9 @@
+/**
+ * @site Australian Cemeteries Index
+ * @url https://austcemindex.com/
+ * @pages Inscription pages
+ * @description Australian Cemeteries Index inscription detail pages.
+ */
 var debug = require('debug')('genscrape:scrapers:austcemindex'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

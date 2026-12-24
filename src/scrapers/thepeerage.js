@@ -1,3 +1,9 @@
+/**
+ * @site thePeerage.com
+ * @url https://www.thepeerage.com/
+ * @pages Person entries
+ * @description thePeerage.com person pages. Place and source pages are excluded.
+ */
 var debug = require('debug')('genscrape:scrapers:thepeerage'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

@@ -1,3 +1,9 @@
+/**
+ * @site IrishGenealogy.ie
+ * @url https://www.irishgenealogy.ie/
+ * @pages Civil and church record views
+ * @description IrishGenealogy.ie civil birth, marriage, and death records plus church baptism, marriage, and burial views.
+ */
 var debug = require('debug')('genscrape:scrapers:irishgenealogy'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

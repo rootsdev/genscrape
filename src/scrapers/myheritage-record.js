@@ -1,3 +1,9 @@
+/**
+ * @site MyHeritage historical records
+ * @url https://www.myheritage.com/
+ * @pages Historical record pages
+ * @description MyHeritage historical record pages.
+ */
 var debug = require('debug')('genscrape:scrapers:myheritage-record'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js'),

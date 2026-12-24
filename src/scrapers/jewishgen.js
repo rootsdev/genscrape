@@ -1,3 +1,9 @@
+/**
+ * @site JewishGen
+ * @url https://www.jewishgen.org/
+ * @pages JOWBR burial records
+ * @description JewishGen Online Worldwide Burial Registry record pages. The live site may strip the query string after reading rec.
+ */
 var debug = require('debug')('genscrape:scrapers:jewishgen'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

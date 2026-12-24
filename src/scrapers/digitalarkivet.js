@@ -1,3 +1,9 @@
+/**
+ * @site Digitalarkivet
+ * @url https://www.digitalarkivet.no/
+ * @pages Census and church book person records
+ * @description Digitalarkivet census person pages and transcribed church book records.
+ */
 var debug = require('debug')('genscrape:scrapers:digitalarkivet'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');

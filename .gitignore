@@ -3,3 +3,5 @@ node_modules
 npm-debug.log
 dist
 .vs/
+_site
+docs-site

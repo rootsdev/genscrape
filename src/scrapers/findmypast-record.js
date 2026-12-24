@@ -1,3 +1,9 @@
+/**
+ * @site findmypast historical records
+ * @url https://www.findmypast.com/
+ * @pages Historical record transcripts
+ * @description findmypast historical record transcript pages on findmypast country domains.
+ */
 var debug = require('debug')('genscrape:scrapers:findmypast-record'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js'),

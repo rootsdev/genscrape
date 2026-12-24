@@ -1,3 +1,9 @@
+/**
+ * @site FreeCEN
+ * @url https://www.freecen.org.uk/
+ * @pages Census record details
+ * @description FreeCEN census record detail pages.
+ */
 var debug = require('debug')('genscrape:scrapers:freecen'),
     utils = require('../lib/utils'),
     GedcomX = require('gedcomx-js');
