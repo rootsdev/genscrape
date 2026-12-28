@@ -4,8 +4,12 @@ on:
   push:
     branches:
       - master
-  release:
-    types: [published]
+  # A release only adds a tag, and the github-pages environment deploys from
+  # master alone. workflow_run runs on master, so the release notes built from
+  # the git tags are refreshed once the Publish workflow has finished.
+  workflow_run:
+    workflows: [Publish]
+    types: [completed]
   workflow_dispatch:
 
 permissions:

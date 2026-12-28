@@ -5,9 +5,16 @@ on:
     types: [published]
   workflow_dispatch:
 
+# npm trusted publishing: the job proves its identity to npm with a GitHub
+# OIDC token, so there is no NPM_TOKEN secret to store or rotate. The trusted
+# publisher is set on the npm package (rootsdev/genscrape, publish.yml).
 permissions:
   contents: read
   id-token: write
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -19,9 +26,23 @@ jobs:
           node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - run: npm install -g npm@11
+      - name: Check the version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$EVENT_NAME" = "release" ] && [ "${RELEASE_TAG#v}" != "$version" ]; then
+            echo "::error::Release tag $RELEASE_TAG does not match package.json version $version"
+            exit 1
+          fi
+          if npm view "genscrape@$version" version >/dev/null 2>&1; then
+            echo "::error::genscrape@$version is already on npm"
+            exit 1
+          fi
       - run: npm ci
       - run: npm test
       - run: npm run build
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
