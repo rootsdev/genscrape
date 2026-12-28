@@ -2,7 +2,7 @@
   <img src="assets/scrappy-mascot.png" alt="Scrappy, the GenScrape mascot" width="160">
 </p>
 
-[![npm](https://img.shields.io/npm/v/genscrape.svg?maxAge=2592000)](https://www.npmjs.com/package/genscrape)
+[![npm](https://img.shields.io/npm/v/genscrape.svg)](https://www.npmjs.com/package/genscrape)
 [![CI](https://github.com/rootsdev/genscrape/actions/workflows/ci.yml/badge.svg)](https://github.com/rootsdev/genscrape/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-rootsdev.github.io%2Fgenscrape-115249)](https://rootsdev.github.io/genscrape/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-115249.svg)](LICENSE)
